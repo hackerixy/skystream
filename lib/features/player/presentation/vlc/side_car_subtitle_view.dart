@@ -83,7 +83,7 @@ class _SideCarSubtitleViewState extends State<SideCarSubtitleView> {
     if (!mounted) return;
     setState(() {
       _offsetX = (prefs.getDouble(_positionXKey) ?? 0).clamp(-0.9, 0.9);
-      _offsetY = (prefs.getDouble(_positionYKey) ?? 0).clamp(-0.48, 0.48);
+      _offsetY = (prefs.getDouble(_positionYKey) ?? 0).clamp(-0.9, 0.9);
       _subtitleScale = (prefs.getDouble(_scaleKey) ?? 1).clamp(0.6, 2.5);
       _layoutLoaded = true;
     });
@@ -167,26 +167,7 @@ class _SideCarSubtitleViewState extends State<SideCarSubtitleView> {
     if (_shown.isEmpty) return const SizedBox.shrink();
     return ExcludeSemantics(
       child: LayoutBuilder(
-        builder: (context, constraints) {
-          final area = constraints.biggest;
-          return GestureDetector(
-            behavior: HitTestBehavior.translucent,
-            onScaleStart: (_) => _scaleAtGestureStart = _subtitleScale,
-            onScaleUpdate: (details) {
-              if (!_layoutLoaded || area.isEmpty) return;
-              setState(() {
-                _offsetX = (_offsetX + details.focalPointDelta.dx / area.width)
-                    .clamp(-0.48, 0.48);
-                _offsetY = (_offsetY + details.focalPointDelta.dy / area.height)
-                    .clamp(-0.48, 0.48);
-                _subtitleScale =
-                    (_scaleAtGestureStart * details.scale).clamp(0.6, 2.5);
-              });
-              _saveLayout();
-            },
-            child: _lines(area),
-          );
-        },
+        builder: (context, constraints) => _lines(constraints.biggest),
       ),
     );
   }

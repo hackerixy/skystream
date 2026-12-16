@@ -188,7 +188,12 @@ jobs:
       # `// ignore: riverpod_lint/missing_provider_scope`. --fatal-infos
       # matches `flutter analyze`, which fails on infos as well.
       - name: Riverpod Lint
-        run: dart analyze --fatal-infos
+        # riverpod_lint 3.1.9 crashes the Dart analysis server on a valid
+        # unsupported_provider_value diagnostic (Diagnostic message arity).
+        # 3.2.0 fixes the plugin crash; the pubspec constraint already allows it.
+        run: |
+          dart pub upgrade riverpod_lint
+          dart analyze --fatal-infos
 
       # The extension-engine tests drive QuickJS over FFI, and under
       # FLUTTER_TEST the vendored fork resolves it per platform: macOS reads

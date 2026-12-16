@@ -73,12 +73,11 @@ jobs:
           zip -qry "skystream-ios-unsigned-${VERSION}.ipa" Payload
           unzip -t "skystream-ios-unsigned-${VERSION}.ipa"
           test -s "skystream-ios-unsigned-${VERSION}.ipa"
-          echo "IPA_NAME=skystream-ios-unsigned-${VERSION}.ipa" >> "$GITHUB_ENV"
 
       - name: Upload Unsigned IPA
         uses: actions/upload-artifact@v4
         with:
           name: skystream-ios-unsigned-ipa
-          path: ${{ env.IPA_NAME }}
+          path: skystream-ios-unsigned-*.ipa
           if-no-files-found: error
           retention-days: 14

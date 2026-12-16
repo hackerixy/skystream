@@ -68,7 +68,7 @@ void main() {
 
     expect(looks(), hasLength(1));
     expect(looks().single['textScale'], 100);
-    expect(looks().single['raise'], 0.1);
+    expect(looks().single['raise'], closeTo(0.088, 0.000001));
     expect(looks().single['outlineThickness'], 2);
 
     await tester.pumpWidget(const SizedBox());

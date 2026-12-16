@@ -447,10 +447,12 @@ class PlayerSettingsNotifier extends _$PlayerSettingsNotifier {
         (storage.getPlayerSetting('player_sub_raise') as num?)?.toDouble() ??
         0.0;
     final subPositionX =
-        (storage.getPlayerSetting('player_sub_position_x') as num?)?.toDouble() ??
+        (storage.getPlayerSetting('player_sub_position_x') as num?)
+            ?.toDouble() ??
         0.0;
     final subPositionY =
-        (storage.getPlayerSetting('player_sub_position_y') as num?)?.toDouble() ??
+        (storage.getPlayerSetting('player_sub_position_y') as num?)
+            ?.toDouble() ??
         0.0;
     final subBold =
         storage.getPlayerSetting<bool>(
@@ -907,8 +909,14 @@ class PlayerSettingsNotifier extends _$PlayerSettingsNotifier {
       fresh.subtitleOutline.name,
     );
     await _repository.setPlayerSetting('player_sub_raise', fresh.subtitleRaise);
-    await _repository.setPlayerSetting('player_sub_position_x', fresh.subtitlePositionX);
-    await _repository.setPlayerSetting('player_sub_position_y', fresh.subtitlePositionY);
+    await _repository.setPlayerSetting(
+      'player_sub_position_x',
+      fresh.subtitlePositionX,
+    );
+    await _repository.setPlayerSetting(
+      'player_sub_position_y',
+      fresh.subtitlePositionY,
+    );
     await _repository.setPlayerSetting('player_sub_bold', fresh.subtitleBold);
     await _repository.setPlayerSetting(
       'player_sub_font',

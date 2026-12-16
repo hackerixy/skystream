@@ -9,22 +9,9 @@
 # packages, and plugin designed to encourage good coding practices.
 include: package:flutter_lints/flutter.yaml
 
-# Top-level `plugins:`, not `analyzer: plugins:` - the latter is the legacy
-# plugin system the analyzer now warns about. riverpod_lint 3.x ships as an
-# analysis_server_plugin, so declared here its rules run under `dart analyze`
-# and in the IDE. `flutter analyze` loads it as well, but reports only
-# whichever of its findings arrive before the server's own analysis ends, so
-# the "Riverpod Lint" step in .github/workflows/ci.yml, which runs
-# `dart analyze`, is where they are gated. It was previously wired through
-# custom_lint, which never loaded it at all, so none of these rules had ever
-# run.
-#
-# Pinned exactly, not floated: the analysis server resolves this in its own
-# plugin workspace, outside pubspec.lock, so a caret here means a future 3.x
-# release can silently change which rules run with no commit in this repo.
-plugins:
-  riverpod_lint: 3.1.9
-
+# riverpod_lint is temporarily not loaded as an analyzer-server plugin:
+# its current release crashes the Dart analysis server when it formats a
+# valid diagnostic. The normal Flutter analyzer remains enabled.
 analyzer:
   language:
     strict-casts: true

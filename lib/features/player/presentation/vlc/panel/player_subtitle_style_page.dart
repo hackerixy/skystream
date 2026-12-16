@@ -209,7 +209,7 @@ class SubtitleStylePage extends StatelessWidget {
         ),
       _positionRow(
         key: const ValueKey<String>('positionX'),
-        label: 'X — ${l10n.subtitlePosition}',
+        label: 'Overlay X',
         value: settings.subtitlePositionX,
         choose: (value) =>
             _write((notifier) => notifier.setSubtitlePositionX(value)),
@@ -217,7 +217,7 @@ class SubtitleStylePage extends StatelessWidget {
       ),
       _positionRow(
         key: const ValueKey<String>('positionY'),
-        label: 'Y — ${l10n.subtitlePosition}',
+        label: 'Overlay Y',
         value: settings.subtitlePositionY,
         choose: (value) =>
             _write((notifier) => notifier.setSubtitlePositionY(value)),

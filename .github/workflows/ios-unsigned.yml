@@ -41,6 +41,12 @@ jobs:
           flutter gen-l10n
           dart run build_runner build --delete-conflicting-outputs
 
+      - name: Analyze Dart Sources
+        run: flutter analyze
+
+      - name: Run Flutter Tests
+        run: flutter test
+
       - name: Strip Desktop TorrServer Binaries
         run: rm -f packages/flutter_torrent_server/assets/torrserver/TorrServer-*
 

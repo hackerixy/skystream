@@ -6,6 +6,7 @@ on:
     branches: [master]
     paths:
       - '.github/workflows/ios-unsigned.yml'
+      - '.github/workflows/ci.yml'
       - 'lib/features/player/presentation/vlc/side_car_subtitle_view.dart'
       - 'pubspec.yaml'
       - 'pubspec.lock'

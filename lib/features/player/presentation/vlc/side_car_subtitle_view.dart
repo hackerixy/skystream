@@ -169,32 +169,37 @@ class _SideCarSubtitleViewState extends State<SideCarSubtitleView> {
         widget.settings.subtitlePositionY * area.height,
       ),
       child: Stack(
-          children: [
-        if (top.isNotEmpty)
-          Positioned(top: margin, left: side, right: side, child: _column(top, area)),
-        if (middle.isNotEmpty)
-          Positioned.fill(
-            left: side,
-            right: side,
-            child: Center(child: _column(middle, area)),
-          ),
-        if (bottom.isNotEmpty)
-          AnimatedPositioned(
-            duration: const Duration(milliseconds: 200),
-            curve: Curves.easeOut,
-            // The higher of the two, never their sum: a lift already clear
-            // of the controls stays where it is when they come up.
-            bottom: math.max(rest, widget.bottomInset + margin / 2),
-            left: side,
-            right: side,
-            child: _column(bottom, area),
-          ),
-          ],
-        ),
+        children: [
+          if (top.isNotEmpty)
+            Positioned(
+              top: margin,
+              left: side,
+              right: side,
+              child: _column(top),
+            ),
+          if (middle.isNotEmpty)
+            Positioned.fill(
+              left: side,
+              right: side,
+              child: Center(child: _column(middle)),
+            ),
+          if (bottom.isNotEmpty)
+            AnimatedPositioned(
+              duration: const Duration(milliseconds: 200),
+              curve: Curves.easeOut,
+              // The higher of the two, never their sum: a lift already clear
+              // of the controls stays where it is when they come up.
+              bottom: math.max(rest, widget.bottomInset + margin / 2),
+              left: side,
+              right: side,
+              child: _column(bottom),
+            ),
+        ],
+      ),
     );
   }
 
-  Widget _column(List<Widget> cues, Size area) =>
+  Widget _column(List<Widget> cues) =>
       Column(mainAxisSize: MainAxisSize.min, children: cues);
 
   /// One cue: the text over its outline, in a box when the viewer asked for

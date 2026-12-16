@@ -2,6 +2,13 @@ name: Build Unsigned iOS IPA
 
 on:
   workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/ios-unsigned.yml'
+      - 'lib/features/player/presentation/vlc/side_car_subtitle_view.dart'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
 
 permissions:
   contents: read

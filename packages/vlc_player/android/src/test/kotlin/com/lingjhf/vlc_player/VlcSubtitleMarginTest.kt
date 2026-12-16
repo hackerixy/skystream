@@ -119,7 +119,10 @@ internal class VlcSubtitleMarginTest {
     }
 
     @Test
-    fun isHeldToHalfThePicture() {
-        assertEquals(180, pixels(0.9, 640 to 360, 0 to 0, drawnOnDisplay = false))
+    fun supportsTheFullVerticalRange() {
+        assertEquals(0, pixels(0.0, 640 to 360, 0 to 0, drawnOnDisplay = false))
+        assertEquals(180, pixels(0.5, 640 to 360, 0 to 0, drawnOnDisplay = false))
+        assertEquals(360, pixels(1.0, 640 to 360, 0 to 0, drawnOnDisplay = false))
+        assertEquals(360, pixels(2.0, 640 to 360, 0 to 0, drawnOnDisplay = false))
     }
 }

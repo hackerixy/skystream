@@ -190,9 +190,11 @@ jobs:
       - name: Riverpod Lint
         # riverpod_lint 3.1.9 crashes the Dart analysis server on a valid
         # unsupported_provider_value diagnostic (Diagnostic message arity).
-        # 3.2.0 fixes the plugin crash; the pubspec constraint already allows it.
+        # 3.2.0 requires Riverpod 3.5.0, so upgrade the lint and both Flutter
+        # wrappers together; upgrading the lint alone leaves 3.1.9 locked.
         run: |
-          dart pub upgrade riverpod_lint
+          dart pub upgrade riverpod_lint flutter_riverpod hooks_riverpod
+          dart pub deps --style=compact | grep -E 'riverpod(_lint| )|flutter_riverpod|hooks_riverpod'
           dart analyze --fatal-infos
 
       # The extension-engine tests drive QuickJS over FFI, and under

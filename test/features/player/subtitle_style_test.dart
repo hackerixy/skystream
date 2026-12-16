@@ -150,7 +150,18 @@ void main() {
       expect(look.backgroundColor, const Color(0xFF303030));
       expect(look.backgroundOpacity, 204);
       expect(look.outlineThickness, 4);
-      expect(look.raise, 0.1);
+      expect(look.raise, closeTo(0.088, 0.000001));
+    });
+
+    test('maps 0, 50 and 100 to the usable bottom-to-top range', () {
+      double raised(double position) => subtitleLookFrom(
+        PlayerSettings(subtitleRaise: position),
+        createdRelativeSize: 24,
+      ).raise;
+
+      expect(raised(0), 0);
+      expect(raised(0.5), closeTo(0.44, 0.000001));
+      expect(raised(1), closeTo(0.88, 0.000001));
     });
 
     test('a box at zero opacity is no box, whatever its colour', () {

@@ -211,14 +211,16 @@ class SubtitleStylePage extends StatelessWidget {
         key: const ValueKey<String>('positionX'),
         label: 'X — ${l10n.subtitlePosition}',
         value: settings.subtitlePositionX,
-        choose: (value) => _write((notifier) => notifier.setSubtitlePositionX(value)),
+        choose: (value) =>
+            _write((notifier) => notifier.setSubtitlePositionX(value)),
         resetTooltip: l10n.resetToDefault,
       ),
       _positionRow(
         key: const ValueKey<String>('positionY'),
         label: 'Y — ${l10n.subtitlePosition}',
         value: settings.subtitlePositionY,
-        choose: (value) => _write((notifier) => notifier.setSubtitlePositionY(value)),
+        choose: (value) =>
+            _write((notifier) => notifier.setSubtitlePositionY(value)),
         resetTooltip: l10n.resetToDefault,
       ),
       _choice<SubtitleOutline>(
@@ -262,8 +264,10 @@ class SubtitleStylePage extends StatelessWidget {
       increasedValue: current < 90 ? format(next(1)) : null,
       decreasedValue: current > -90 ? format(next(-1)) : null,
       resetTooltip: resetTooltip,
-      onDecrease: (step) => choose(next(step == PanelStep.fine ? -1 : -5) / 100),
-      onIncrease: (step) => choose(next(step == PanelStep.fine ? 1 : 5) / 100),
+      onDecrease: (step) =>
+          choose(next(step == PanelStep.fine ? -1 : -5) / 100),
+      onIncrease: (step) =>
+          choose(next(step == PanelStep.fine ? 1 : 5) / 100),
       onReset: current == 0 ? null : () => choose(0),
     );
   }

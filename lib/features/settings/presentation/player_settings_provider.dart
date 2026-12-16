@@ -111,6 +111,12 @@ class PlayerSettings {
   /// height: one of [kSubtitleRaises].
   final double subtitleRaise;
 
+  /// Normalized horizontal subtitle position, from -0.9 (left) to 0.9 (right).
+  final double subtitlePositionX;
+
+  /// Normalized vertical subtitle position, from -0.9 (top) to 0.9 (bottom).
+  final double subtitlePositionY;
+
   /// Whether the letters are bold.
   ///
   /// This, [subtitleFont], [subtitleTextOpacity] and [subtitleEncoding] reach
@@ -222,6 +228,8 @@ class PlayerSettings {
     this.subtitleBackgroundOpacity = 0.5, // Default opacity (50%)
     this.subtitleOutline = SubtitleOutline.thin,
     this.subtitleRaise = 0.0,
+    this.subtitlePositionX = 0.0,
+    this.subtitlePositionY = 0.0,
     this.subtitleBold = false,
     this.subtitleFont = SubtitleFont.standard,
     this.subtitleTextOpacity = 1.0,
@@ -264,6 +272,8 @@ class PlayerSettings {
     double? subtitleBackgroundOpacity,
     SubtitleOutline? subtitleOutline,
     double? subtitleRaise,
+    double? subtitlePositionX,
+    double? subtitlePositionY,
     bool? subtitleBold,
     SubtitleFont? subtitleFont,
     double? subtitleTextOpacity,
@@ -309,6 +319,8 @@ class PlayerSettings {
           subtitleBackgroundOpacity ?? this.subtitleBackgroundOpacity,
       subtitleOutline: subtitleOutline ?? this.subtitleOutline,
       subtitleRaise: subtitleRaise ?? this.subtitleRaise,
+      subtitlePositionX: subtitlePositionX ?? this.subtitlePositionX,
+      subtitlePositionY: subtitlePositionY ?? this.subtitlePositionY,
       subtitleBold: subtitleBold ?? this.subtitleBold,
       subtitleFont: subtitleFont ?? this.subtitleFont,
       subtitleTextOpacity: subtitleTextOpacity ?? this.subtitleTextOpacity,
@@ -434,6 +446,12 @@ class PlayerSettingsNotifier extends _$PlayerSettingsNotifier {
     final subRaise =
         (storage.getPlayerSetting('player_sub_raise') as num?)?.toDouble() ??
         0.0;
+    final subPositionX =
+        (storage.getPlayerSetting('player_sub_position_x') as num?)?.toDouble() ??
+        0.0;
+    final subPositionY =
+        (storage.getPlayerSetting('player_sub_position_y') as num?)?.toDouble() ??
+        0.0;
     final subBold =
         storage.getPlayerSetting<bool>(
           'player_sub_bold',
@@ -555,6 +573,8 @@ class PlayerSettingsNotifier extends _$PlayerSettingsNotifier {
       subtitleBackgroundOpacity: subBgOpacity,
       subtitleOutline: subOutline,
       subtitleRaise: subRaise,
+      subtitlePositionX: subPositionX.clamp(-0.9, 0.9).toDouble(),
+      subtitlePositionY: subPositionY.clamp(-0.9, 0.9).toDouble(),
       subtitleBold: subBold,
       subtitleFont: subFont,
       subtitleTextOpacity: subTextOpacity,
@@ -808,6 +828,19 @@ class PlayerSettingsNotifier extends _$PlayerSettingsNotifier {
     _update((PlayerSettings c) => c.copyWith(subtitleRaise: value));
   }
 
+  /// Position anywhere inside the video; values are normalized to its size.
+  Future<void> setSubtitlePositionX(double position) async {
+    final value = position.clamp(-0.9, 0.9).toDouble();
+    await _repository.setPlayerSetting('player_sub_position_x', value);
+    _update((PlayerSettings c) => c.copyWith(subtitlePositionX: value));
+  }
+
+  Future<void> setSubtitlePositionY(double position) async {
+    final value = position.clamp(-0.9, 0.9).toDouble();
+    await _repository.setPlayerSetting('player_sub_position_y', value);
+    _update((PlayerSettings c) => c.copyWith(subtitlePositionY: value));
+  }
+
   Future<void> setSubtitleBold(bool bold) async {
     await _repository.setPlayerSetting('player_sub_bold', bold);
     _update((PlayerSettings c) => c.copyWith(subtitleBold: bold));
@@ -874,6 +907,8 @@ class PlayerSettingsNotifier extends _$PlayerSettingsNotifier {
       fresh.subtitleOutline.name,
     );
     await _repository.setPlayerSetting('player_sub_raise', fresh.subtitleRaise);
+    await _repository.setPlayerSetting('player_sub_position_x', fresh.subtitlePositionX);
+    await _repository.setPlayerSetting('player_sub_position_y', fresh.subtitlePositionY);
     await _repository.setPlayerSetting('player_sub_bold', fresh.subtitleBold);
     await _repository.setPlayerSetting(
       'player_sub_font',
@@ -896,6 +931,8 @@ class PlayerSettingsNotifier extends _$PlayerSettingsNotifier {
         subtitleBackgroundOpacity: fresh.subtitleBackgroundOpacity,
         subtitleOutline: fresh.subtitleOutline,
         subtitleRaise: fresh.subtitleRaise,
+        subtitlePositionX: fresh.subtitlePositionX,
+        subtitlePositionY: fresh.subtitlePositionY,
         subtitleBold: fresh.subtitleBold,
         subtitleFont: fresh.subtitleFont,
         subtitleTextOpacity: fresh.subtitleTextOpacity,

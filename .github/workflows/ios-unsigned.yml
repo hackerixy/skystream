@@ -76,7 +76,7 @@ jobs:
           echo "IPA_NAME=skystream-ios-unsigned-${VERSION}.ipa" >> "$GITHUB_ENV"
 
       - name: Upload Unsigned IPA
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v4
         with:
           name: skystream-ios-unsigned-ipa
           path: ${{ env.IPA_NAME }}

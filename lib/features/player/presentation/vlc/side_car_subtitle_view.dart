@@ -150,7 +150,7 @@ class _SideCarSubtitleViewState extends State<SideCarSubtitleView> {
     final side = area.width * _kSideMargin;
     // The viewer's lift, a share of the frame as libVLC's is of the picture.
     // Bottom lines only: a line placed at the top or the middle stays there.
-    final rest = margin + widget.settings.subtitleRaise.clamp(0.0, 0.5) * frame;
+    final rest = margin + widget.settings.subtitleRaise.clamp(0.0, 1.0) * frame;
 
     List<Widget> band(SubtitlePlacement placement) => [
       for (final cue in _shown)
@@ -163,12 +163,7 @@ class _SideCarSubtitleViewState extends State<SideCarSubtitleView> {
     final middle = band(SubtitlePlacement.middle);
     final top = band(SubtitlePlacement.top);
 
-    return Transform.translate(
-      offset: Offset(
-        widget.settings.subtitlePositionX * area.width,
-        widget.settings.subtitlePositionY * area.height,
-      ),
-      child: Stack(
+    return Stack(
         children: [
           if (top.isNotEmpty)
             Positioned(
@@ -195,8 +190,7 @@ class _SideCarSubtitleViewState extends State<SideCarSubtitleView> {
               child: _column(bottom),
             ),
         ],
-      ),
-    );
+      );
   }
 
   Widget _column(List<Widget> cues) =>

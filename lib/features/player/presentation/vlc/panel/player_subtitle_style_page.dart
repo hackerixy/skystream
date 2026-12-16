@@ -209,10 +209,10 @@ class SubtitleStylePage extends StatelessWidget {
         ),
       PanelStepperRow(
         key: const ValueKey<String>('verticalPosition'),
-        label: 'Vertical position',
-        value: '$position',
-        increasedValue: position < 100 ? '${position + 1}' : null,
-        decreasedValue: position > 0 ? '${position - 1}' : null,
+        label: l10n.subtitlePosition,
+        value: '$position%',
+        increasedValue: position < 100 ? '${position + 1}%' : null,
+        decreasedValue: position > 0 ? '${position - 1}%' : null,
         resetTooltip: l10n.resetToDefault,
         onDecrease: (step) => setPosition(
           (position - (step == PanelStep.fine ? 1 : 5)).clamp(0, 100),

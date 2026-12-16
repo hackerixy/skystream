@@ -383,32 +383,12 @@ jobs:
           MACOS_X64='{"name":"macOS-x64","os":"macos-latest","build":"flutter build macos --debug --config-only && cd macos && xcodebuild -workspace Runner.xcworkspace -configuration Debug -scheme Runner -derivedDataPath ../build/macos ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build","smoke":"","torrserver":"TorrServer-darwin-amd64","out":"build/macos/Build/Products/Debug","java_arch":"x64"}'
           # Linux builds in a job of its own, inside a container (build-linux
           # below), so its legs are a matrix of their own.
-          CORE="[$ANDROID]"
-          FULL="[$ANDROID,$WINDOWS,$MACOS,$IOS]"
-          SHIPPED="[$ANDROID,$WINDOWS,$MACOS,$IOS,$MACOS_X64]"
-
-          if [ "$EVENT_NAME" != 'pull_request' ]; then
-            echo "Event is $EVENT_NAME: building every shipping platform and arch."
-            echo "matrix=$SHIPPED" >> "$GITHUB_OUTPUT"
-            echo "linux=[$LINUX,$LINUX_ARM64]" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          echo "linux=[$LINUX]" >> "$GITHUB_OUTPUT"
-
-          # Anything that can change what a native toolchain compiles or links.
-          NATIVE='^(packages/|android/|ios/|macos/|windows/|linux/|pubspec\.(yaml|lock)$|\.github/workflows/ci\.yml$)'
-          CHANGED="$(git diff --name-only "$BASE_SHA" HEAD)"
-          echo "Changed files:"
-          echo "$CHANGED"
-
-          if echo "$CHANGED" | grep -Eq "$NATIVE"; then
-            echo "Native-relevant paths changed: building every shipping platform."
-            echo "matrix=$FULL" >> "$GITHUB_OUTPUT"
-          else
-            echo "Dart-only change: Windows, macOS and iOS are left to the"
-            echo "push-to-master and nightly runs."
-            echo "matrix=$CORE" >> "$GITHUB_OUTPUT"
-          fi
+          # This repository now ships iOS only. Keep CI's compile check on the
+          # same target; the separate unsigned workflow produces the release IPA.
+          echo "matrix=[$IOS]" >> "$GITHUB_OUTPUT"
+          echo "linux=[]" >> "$GITHUB_OUTPUT"
+          exit 0
+        
 
   # One debug build per shipping platform. Debug, and deliberately without
   # --dart-define-from-file: these jobs only have to prove the platform
@@ -810,8 +790,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: Android
-            os: ubuntu-latest
           - name: iOS
             os: macos-latest
     steps:

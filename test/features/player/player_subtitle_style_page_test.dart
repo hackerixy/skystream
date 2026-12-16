@@ -313,7 +313,7 @@ void main() {
         'subtitleOutlineThin': (l10n) => l10n.subtitleOutlineThin,
         'subtitleOutlineNormal': (l10n) => l10n.subtitleOutlineNormal,
         'subtitleOutlineThick': (l10n) => l10n.subtitleOutlineThick,
-        'subtitlePosition': (l10n) => 'Vertical position',
+        'subtitlePosition': (l10n) => l10n.subtitlePosition,
         'subtitlePositionBottom': (l10n) => l10n.subtitlePositionBottom,
         'subtitleNextTime': (l10n) => l10n.subtitleNextTime,
         'subtitleNextTimeNote': (l10n) => l10n.subtitleNextTimeNote,
@@ -366,7 +366,7 @@ void main() {
         l10n.subtitleOutlineNone,
       );
       // A scale stops at its ends: the bottom has nowhere lower to go.
-      expect(node(l10n.subtitlePosition).increasedValue, '1');
+      expect(node(l10n.subtitlePosition).increasedValue, '1%');
       expect(
         node(l10n.subtitlePosition)
             .getSemanticsData()
@@ -435,7 +435,7 @@ void main() {
       await focusRow(tester, l10n.subtitlePosition);
       await press(tester, LogicalKeyboardKey.arrowRight);
       expect(store.stored['player_sub_raise'], 0.01);
-      expect(row('1'), findsOneWidget);
+      expect(row('1%'), findsOneWidget);
     });
 
     testWidgets('the box off takes its opacity away, and a colour puts it '

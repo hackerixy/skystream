@@ -23,6 +23,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show Bidi;
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vlc_player/vlc_player.dart';
 
 import '../../../settings/presentation/player_settings_provider.dart';
@@ -67,9 +68,38 @@ class _SideCarSubtitleViewState extends State<SideCarSubtitleView> {
 
   List<SubtitleCue> _shown = const [];
 
+  // Normalized player coordinates survive portrait/landscape changes.
+  static const _positionXKey = 'player_subtitle_overlay_x';
+  static const _positionYKey = 'player_subtitle_overlay_y';
+  static const _scaleKey = 'player_subtitle_overlay_scale';
+  double _offsetX = 0;
+  double _offsetY = 0;
+  double _subtitleScale = 1;
+  double _scaleAtGestureStart = 1;
+  bool _layoutLoaded = false;
+
+  Future<void> _loadLayout() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    setState(() {
+      _offsetX = (prefs.getDouble(_positionXKey) ?? 0).clamp(-0.48, 0.48);
+      _offsetY = (prefs.getDouble(_positionYKey) ?? 0).clamp(-0.48, 0.48);
+      _subtitleScale = (prefs.getDouble(_scaleKey) ?? 1).clamp(0.6, 2.5);
+      _layoutLoaded = true;
+    });
+  }
+
+  Future<void> _saveLayout() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setDouble(_positionXKey, _offsetX);
+    await prefs.setDouble(_positionYKey, _offsetY);
+    await prefs.setDouble(_scaleKey, _subtitleScale);
+  }
+
   @override
   void initState() {
     super.initState();
+    _loadLayout();
     _listen(widget.controller);
     widget.subtitles.addListener(_refresh);
     _refresh();
@@ -135,11 +165,28 @@ class _SideCarSubtitleViewState extends State<SideCarSubtitleView> {
   @override
   Widget build(BuildContext context) {
     if (_shown.isEmpty) return const SizedBox.shrink();
-    return IgnorePointer(
-      child: ExcludeSemantics(
-        child: LayoutBuilder(
-          builder: (context, constraints) => _lines(constraints.biggest),
-        ),
+    return ExcludeSemantics(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final area = constraints.biggest;
+          return GestureDetector(
+            behavior: HitTestBehavior.translucent,
+            onScaleStart: (_) => _scaleAtGestureStart = _subtitleScale,
+            onScaleUpdate: (details) {
+              if (!_layoutLoaded || area.isEmpty) return;
+              setState(() {
+                _offsetX = (_offsetX + details.focalPointDelta.dx / area.width)
+                    .clamp(-0.48, 0.48);
+                _offsetY = (_offsetY + details.focalPointDelta.dy / area.height)
+                    .clamp(-0.48, 0.48);
+                _subtitleScale =
+                    (_scaleAtGestureStart * details.scale).clamp(0.6, 2.5);
+              });
+              _saveLayout();
+            },
+            child: _lines(area),
+          );
+        },
       ),
     );
   }
@@ -165,8 +212,13 @@ class _SideCarSubtitleViewState extends State<SideCarSubtitleView> {
     final middle = band(SubtitlePlacement.middle);
     final top = band(SubtitlePlacement.top);
 
-    return Stack(
-      children: [
+    return Transform.translate(
+      offset: Offset(_offsetX * area.width, _offsetY * area.height),
+      child: Transform.scale(
+        scale: _subtitleScale,
+        alignment: Alignment.center,
+        child: Stack(
+          children: [
         if (top.isNotEmpty)
           Positioned(top: margin, left: side, right: side, child: _column(top)),
         if (middle.isNotEmpty)
@@ -186,7 +238,9 @@ class _SideCarSubtitleViewState extends State<SideCarSubtitleView> {
             right: side,
             child: _column(bottom),
           ),
-      ],
+          ],
+        ),
+      ),
     );
   }
 

@@ -120,9 +120,9 @@ class SubtitleStylePage extends StatelessWidget {
     final moreOpaque = math.min(100, (opacity ~/ 10 + 1) * 10);
     final lessOpaque = math.max(10, ((opacity - 1) ~/ 10) * 10);
 
-    final raise = nearestSubtitleChoice(
-      kSubtitleRaises,
-      settings.subtitleRaise,
+    final position = (settings.subtitleRaise.clamp(0.0, 1.0) * 100).round();
+    void setPosition(int value) => _write(
+      (notifier) => notifier.setSubtitleRaise(value.clamp(0, 100) / 100),
     );
 
     return <Widget>[
@@ -207,21 +207,20 @@ class SubtitleStylePage extends StatelessWidget {
                   (_fresh.subtitleBackgroundOpacity * 100).round(),
                 ),
         ),
-      _positionRow(
-        key: const ValueKey<String>('positionX'),
-        label: 'Overlay X',
-        value: settings.subtitlePositionX,
-        choose: (value) =>
-            _write((notifier) => notifier.setSubtitlePositionX(value)),
+      PanelStepperRow(
+        key: const ValueKey<String>('verticalPosition'),
+        label: 'Vertical position',
+        value: '$position',
+        increasedValue: position < 100 ? '${position + 1}' : null,
+        decreasedValue: position > 0 ? '${position - 1}' : null,
         resetTooltip: l10n.resetToDefault,
-      ),
-      _positionRow(
-        key: const ValueKey<String>('positionY'),
-        label: 'Overlay Y',
-        value: settings.subtitlePositionY,
-        choose: (value) =>
-            _write((notifier) => notifier.setSubtitlePositionY(value)),
-        resetTooltip: l10n.resetToDefault,
+        onDecrease: (step) => setPosition(
+          (position - (step == PanelStep.fine ? 1 : 5)).clamp(0, 100),
+        ),
+        onIncrease: (step) => setPosition(
+          (position + (step == PanelStep.fine ? 1 : 5)).clamp(0, 100),
+        ),
+        onReset: position == 0 ? null : () => setPosition(0),
       ),
       _choice<SubtitleOutline>(
         l10n,
@@ -234,42 +233,7 @@ class SubtitleStylePage extends StatelessWidget {
             _write((notifier) => notifier.setSubtitleOutline(outline)),
         rest: _fresh.subtitleOutline,
       ),
-      _choice<double>(
-        l10n,
-        key: const ValueKey<String>('position'),
-        label: l10n.subtitlePosition,
-        choices: kSubtitleRaises,
-        current: raise,
-        name: (lift) => subtitlePositionLabel(l10n, lift),
-        choose: (lift) => _write((notifier) => notifier.setSubtitleRaise(lift)),
-        rest: _fresh.subtitleRaise,
-      ),
     ];
-  }
-
-  Widget _positionRow({
-    required Key key,
-    required String label,
-    required double value,
-    required ValueChanged<double> choose,
-    required String resetTooltip,
-  }) {
-    final current = (value * 100).round();
-    int next(int by) => (current + by).clamp(-90, 90);
-    String format(int number) => '${number > 0 ? '+' : ''}$number%';
-    return PanelStepperRow(
-      key: key,
-      label: label,
-      value: format(current),
-      increasedValue: current < 90 ? format(next(1)) : null,
-      decreasedValue: current > -90 ? format(next(-1)) : null,
-      resetTooltip: resetTooltip,
-      onDecrease: (step) =>
-          choose(next(step == PanelStep.fine ? -1 : -5) / 100),
-      onIncrease: (step) =>
-          choose(next(step == PanelStep.fine ? 1 : 5) / 100),
-      onReset: current == 0 ? null : () => choose(0),
-    );
   }
 
   /// What libVLC takes only when a player is created; subtitle files follow

@@ -79,14 +79,21 @@ class _SideCarSubtitleViewState extends State<SideCarSubtitleView> {
   bool _layoutLoaded = false;
 
   Future<void> _loadLayout() async {
-    final prefs = await SharedPreferences.getInstance();
-    if (!mounted) return;
-    setState(() {
-      _offsetX = (prefs.getDouble(_positionXKey) ?? 0).clamp(-0.9, 0.9);
-      _offsetY = (prefs.getDouble(_positionYKey) ?? 0).clamp(-0.9, 0.9);
-      _subtitleScale = (prefs.getDouble(_scaleKey) ?? 1).clamp(0.6, 2.5);
-      _layoutLoaded = true;
-    });
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (!mounted) return;
+      setState(() {
+        _offsetX =
+            (prefs.getDouble(_positionXKey) ?? 0).clamp(-0.9, 0.9).toDouble();
+        _offsetY =
+            (prefs.getDouble(_positionYKey) ?? 0).clamp(-0.9, 0.9).toDouble();
+        _subtitleScale =
+            (prefs.getDouble(_scaleKey) ?? 1).clamp(0.6, 2.5).toDouble();
+        _layoutLoaded = true;
+      });
+    } catch (_) {
+      if (mounted) setState(() => _layoutLoaded = true);
+    }
   }
 
   Future<void> _saveLayout() async {
@@ -232,14 +239,17 @@ class _SideCarSubtitleViewState extends State<SideCarSubtitleView> {
       if (!_layoutLoaded || area.isEmpty) return;
       setState(() {
         _offsetX = (_offsetX + details.focalPointDelta.dx / area.width)
-            .clamp(-0.9, 0.9);
+            .clamp(-0.9, 0.9)
+            .toDouble();
         _offsetY = (_offsetY + details.focalPointDelta.dy / area.height)
-            .clamp(-0.9, 0.9);
-        _subtitleScale =
-            (_scaleAtGestureStart * details.scale).clamp(0.6, 2.5);
+            .clamp(-0.9, 0.9)
+            .toDouble();
+        _subtitleScale = (_scaleAtGestureStart * details.scale)
+            .clamp(0.6, 2.5)
+            .toDouble();
       });
-      _saveLayout();
     },
+    onScaleEnd: (_) => _saveLayout(),
     child: Column(mainAxisSize: MainAxisSize.min, children: cues),
   );
 

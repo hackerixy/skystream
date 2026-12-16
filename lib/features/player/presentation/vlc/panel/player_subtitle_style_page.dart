@@ -60,10 +60,14 @@ class SubtitleStylePage extends StatelessWidget {
       valueListenable: style.settings,
       // Every row keyed, so a row coming or going - the box's opacity, as
       // the box goes off or comes back - moves the others' elements with
-      // them, and focus stays on the row that had it.
-      builder: (context, settings, _) => ListView(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        children: <Widget>[
+      // them, and focus stays on the row that had it. Widget order is the
+      // remote's D-pad order; geometry-based traversal can skip a row when
+      // the list is being relaid out after a setting changes.
+      builder: (context, settings, _) => FocusTraversalGroup(
+        policy: WidgetOrderTraversalPolicy(),
+        child: ListView(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          children: <Widget>[
           ..._live(l10n, settings),
           PanelSubheader(
             key: const ValueKey<String>('nextTime'),
@@ -80,14 +84,15 @@ class SubtitleStylePage extends StatelessWidget {
               ),
             ),
           ),
-          ..._nextTime(l10n, settings),
-          PanelRow(
-            key: const ValueKey<String>('reset'),
-            label: l10n.resetSubtitleStyle,
-            icon: Icons.restart_alt_rounded,
-            onTap: () => _write((notifier) => notifier.resetSubtitleSettings()),
-          ),
-        ],
+            ..._nextTime(l10n, settings),
+            PanelRow(
+              key: const ValueKey<String>('reset'),
+              label: l10n.resetSubtitleStyle,
+              icon: Icons.restart_alt_rounded,
+              onTap: () => _write((notifier) => notifier.resetSubtitleSettings()),
+            ),
+          ],
+        ),
       ),
     );
   }

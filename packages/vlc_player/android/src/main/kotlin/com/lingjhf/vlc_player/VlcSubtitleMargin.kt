@@ -48,7 +48,7 @@ internal object VlcSubtitleMargin {
                 height = placeHeight
             }
         }
-        return (raise.coerceAtMost(0.5) * height).roundToInt()
+        return (raise.coerceAtMost(1.0) * height).roundToInt()
     }
 
     /// What [crop] leaves of the picture, as libVLC reads it: a region

@@ -86,7 +86,7 @@ enum SubtitleFont { standard, serif, monospace }
 
 /// The vertical subtitle position as a share of the picture's height.
 /// 0 is the bottom, 0.5 the middle, and 1 the top.
-const List<double> kSubtitleRaises = <double>[0, 0.5, 1];
+const List<double> kSubtitleRaises = <double>[0, 0.15, 0.3, 0.5, 0.7, 0.85, 1];
 
 /// The text opacities the player offers, opaque first. A quarter is the
 /// least: text nobody can see is not a style.

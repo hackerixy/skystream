@@ -65,9 +65,24 @@ class SubtitleStylePage extends StatelessWidget {
       // the list is being relaid out after a setting changes.
       builder: (context, settings, _) => FocusTraversalGroup(
         policy: WidgetOrderTraversalPolicy(),
-        child: ListView(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          children: <Widget>[
+        child: Focus(
+          onKeyEvent: (node, event) {
+            if (event is! KeyDownEvent && event is! KeyRepeatEvent) {
+              return KeyEventResult.ignored;
+            }
+            if (event.logicalKey == LogicalKeyboardKey.arrowDown) {
+              FocusScope.of(context).nextFocus();
+              return KeyEventResult.handled;
+            }
+            if (event.logicalKey == LogicalKeyboardKey.arrowUp) {
+              FocusScope.of(context).previousFocus();
+              return KeyEventResult.handled;
+            }
+            return KeyEventResult.ignored;
+          },
+          child: ListView(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            children: <Widget>[
           ..._live(l10n, settings),
           PanelSubheader(
             key: const ValueKey<String>('nextTime'),
@@ -91,7 +106,8 @@ class SubtitleStylePage extends StatelessWidget {
               icon: Icons.restart_alt_rounded,
               onTap: () => _write((notifier) => notifier.resetSubtitleSettings()),
             ),
-          ],
+            ],
+          ),
         ),
       ),
     );

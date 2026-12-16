@@ -720,6 +720,8 @@ void main() {
       );
       expect(settings.subtitleOutline, SubtitleOutline.thin);
       expect(settings.subtitleRaise, 0.0);
+      expect(settings.subtitlePositionX, 0.0);
+      expect(settings.subtitlePositionY, 0.0);
       expect(settings.subtitleBold, isFalse);
       expect(settings.subtitleFont, SubtitleFont.standard);
       expect(settings.subtitleTextOpacity, 1.0);
@@ -760,6 +762,8 @@ void main() {
       await notifier.setSubtitleBackground(0xFF303030, 0.8);
       await notifier.setSubtitleOutline(SubtitleOutline.thick);
       await notifier.setSubtitleRaise(0.1);
+      await notifier.setSubtitlePositionX(-0.35);
+      await notifier.setSubtitlePositionY(0.42);
       await notifier.setSubtitleBold(true);
       await notifier.setSubtitleFont(SubtitleFont.serif);
       await notifier.setSubtitleTextOpacity(0.5);
@@ -772,6 +776,8 @@ void main() {
         expect(settings.subtitleBackgroundOpacity, 0.8);
         expect(settings.subtitleOutline, SubtitleOutline.thick);
         expect(settings.subtitleRaise, 0.1);
+        expect(settings.subtitlePositionX, -0.35);
+        expect(settings.subtitlePositionY, 0.42);
         expect(settings.subtitleBold, isTrue);
         expect(settings.subtitleFont, SubtitleFont.serif);
         expect(settings.subtitleTextOpacity, 0.5);
@@ -784,6 +790,8 @@ void main() {
       expect(storage.getPlayerSetting<num>('player_sub_bg_opacity'), 0.8);
       expect(storage.getPlayerSetting<String>('player_sub_outline'), 'thick');
       expect(storage.getPlayerSetting<num>('player_sub_raise'), 0.1);
+      expect(storage.getPlayerSetting<num>('player_sub_position_x'), -0.35);
+      expect(storage.getPlayerSetting<num>('player_sub_position_y'), 0.42);
       expect(storage.getPlayerSetting<bool>('player_sub_bold'), isTrue);
       expect(storage.getPlayerSetting<String>('player_sub_font'), 'serif');
       expect(storage.getPlayerSetting<num>('player_sub_text_opacity'), 0.5);
@@ -822,6 +830,11 @@ void main() {
       await notifier.setSubtitleRaise(-1);
       expect(storage.getPlayerSetting<num>('player_sub_raise'), 0.0);
 
+      await notifier.setSubtitlePositionX(-5);
+      expect(storage.getPlayerSetting<num>('player_sub_position_x'), -0.9);
+      await notifier.setSubtitlePositionY(5);
+      expect(storage.getPlayerSetting<num>('player_sub_position_y'), 0.9);
+
       // Text nobody can see is not a style.
       await notifier.setSubtitleTextOpacity(0);
       expect(storage.getPlayerSetting<num>('player_sub_text_opacity'), 0.25);
@@ -839,6 +852,8 @@ void main() {
       await notifier.setSubtitleBackground(0xFFFFFFFF, 0.9);
       await notifier.setSubtitleOutline(SubtitleOutline.none);
       await notifier.setSubtitleRaise(0.2);
+      await notifier.setSubtitlePositionX(0.3);
+      await notifier.setSubtitlePositionY(-0.4);
       await notifier.setSubtitleBold(true);
       await notifier.setSubtitleFont(SubtitleFont.monospace);
       await notifier.setSubtitleTextOpacity(0.25);
@@ -853,6 +868,8 @@ void main() {
         expect(settings.subtitleBackgroundOpacity, 0.5);
         expect(settings.subtitleOutline, SubtitleOutline.thin);
         expect(settings.subtitleRaise, 0.0);
+        expect(settings.subtitlePositionX, 0.0);
+        expect(settings.subtitlePositionY, 0.0);
         expect(settings.subtitleBold, isFalse);
         expect(settings.subtitleFont, SubtitleFont.standard);
         expect(settings.subtitleTextOpacity, 1.0);
@@ -873,6 +890,8 @@ void main() {
       const PlayerSettings chosen = PlayerSettings(
         subtitleOutline: SubtitleOutline.thick,
         subtitleRaise: 0.15,
+        subtitlePositionX: -0.25,
+        subtitlePositionY: 0.5,
         subtitleBold: true,
         subtitleFont: SubtitleFont.monospace,
         subtitleTextOpacity: 0.75,
@@ -881,6 +900,8 @@ void main() {
       final PlayerSettings kept = chosen.copyWith(subtitleSize: 30);
       expect(kept.subtitleOutline, SubtitleOutline.thick);
       expect(kept.subtitleRaise, 0.15);
+      expect(kept.subtitlePositionX, -0.25);
+      expect(kept.subtitlePositionY, 0.5);
       expect(kept.subtitleBold, isTrue);
       expect(kept.subtitleFont, SubtitleFont.monospace);
       expect(kept.subtitleTextOpacity, 0.75);
@@ -889,6 +910,8 @@ void main() {
       final PlayerSettings changed = chosen.copyWith(
         subtitleOutline: SubtitleOutline.none,
         subtitleRaise: 0.0,
+        subtitlePositionX: 0.0,
+        subtitlePositionY: 0.0,
         subtitleBold: false,
         subtitleFont: SubtitleFont.serif,
         subtitleTextOpacity: 1.0,
@@ -896,6 +919,8 @@ void main() {
       );
       expect(changed.subtitleOutline, SubtitleOutline.none);
       expect(changed.subtitleRaise, 0.0);
+      expect(changed.subtitlePositionX, 0.0);
+      expect(changed.subtitlePositionY, 0.0);
       expect(changed.subtitleBold, isFalse);
       expect(changed.subtitleFont, SubtitleFont.serif);
       expect(changed.subtitleTextOpacity, 1.0);

@@ -82,7 +82,7 @@ class _SideCarSubtitleViewState extends State<SideCarSubtitleView> {
     final prefs = await SharedPreferences.getInstance();
     if (!mounted) return;
     setState(() {
-      _offsetX = (prefs.getDouble(_positionXKey) ?? 0).clamp(-0.48, 0.48);
+      _offsetX = (prefs.getDouble(_positionXKey) ?? 0).clamp(-0.9, 0.9);
       _offsetY = (prefs.getDouble(_positionYKey) ?? 0).clamp(-0.48, 0.48);
       _subtitleScale = (prefs.getDouble(_scaleKey) ?? 1).clamp(0.6, 2.5);
       _layoutLoaded = true;
@@ -220,12 +220,12 @@ class _SideCarSubtitleViewState extends State<SideCarSubtitleView> {
         child: Stack(
           children: [
         if (top.isNotEmpty)
-          Positioned(top: margin, left: side, right: side, child: _column(top)),
+          Positioned(top: margin, left: side, right: side, child: _column(top, area)),
         if (middle.isNotEmpty)
           Positioned.fill(
             left: side,
             right: side,
-            child: Center(child: _column(middle)),
+            child: Center(child: _column(middle, area)),
           ),
         if (bottom.isNotEmpty)
           AnimatedPositioned(
@@ -236,7 +236,7 @@ class _SideCarSubtitleViewState extends State<SideCarSubtitleView> {
             bottom: math.max(rest, widget.bottomInset + margin / 2),
             left: side,
             right: side,
-            child: _column(bottom),
+            child: _column(bottom, area),
           ),
           ],
         ),
@@ -244,8 +244,23 @@ class _SideCarSubtitleViewState extends State<SideCarSubtitleView> {
     );
   }
 
-  Widget _column(List<Widget> cues) =>
-      Column(mainAxisSize: MainAxisSize.min, children: cues);
+  Widget _column(List<Widget> cues, Size area) => GestureDetector(
+    behavior: HitTestBehavior.opaque,
+    onScaleStart: (_) => _scaleAtGestureStart = _subtitleScale,
+    onScaleUpdate: (details) {
+      if (!_layoutLoaded || area.isEmpty) return;
+      setState(() {
+        _offsetX = (_offsetX + details.focalPointDelta.dx / area.width)
+            .clamp(-0.9, 0.9);
+        _offsetY = (_offsetY + details.focalPointDelta.dy / area.height)
+            .clamp(-0.9, 0.9);
+        _subtitleScale =
+            (_scaleAtGestureStart * details.scale).clamp(0.6, 2.5);
+      });
+      _saveLayout();
+    },
+    child: Column(mainAxisSize: MainAxisSize.min, children: cues),
+  );
 
   /// One cue: the text over its outline, in a box when the viewer asked for
   /// one - the preview's drawing, at the player's size.

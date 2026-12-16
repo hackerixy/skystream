@@ -84,9 +84,9 @@ enum SubtitleOutline { none, thin, normal, thick }
 /// name - see `subtitleFontFamily`.
 enum SubtitleFont { standard, serif, monospace }
 
-/// The lifts the player offers for subtitles, as shares of the picture's
-/// height: at the bottom, and up to a fifth of the way up.
-const List<double> kSubtitleRaises = <double>[0, 0.05, 0.1, 0.15, 0.2];
+/// The vertical subtitle position as a share of the picture's height.
+/// 0 is the bottom, 0.5 the middle, and 1 the top.
+const List<double> kSubtitleRaises = <double>[0, 0.5, 1];
 
 /// The text opacities the player offers, opaque first. A quarter is the
 /// least: text nobody can see is not a style.
@@ -108,7 +108,7 @@ class PlayerSettings {
   final SubtitleOutline subtitleOutline;
 
   /// How far the lines are lifted from the bottom, as a share of the picture's
-  /// height: one of [kSubtitleRaises].
+  /// height, from 0 (bottom) to 1 (top).
   final double subtitleRaise;
 
   /// Normalized horizontal subtitle position, from -0.9 (left) to 0.9 (right).
@@ -820,12 +820,10 @@ class PlayerSettingsNotifier extends _$PlayerSettingsNotifier {
     _update((PlayerSettings c) => c.copyWith(subtitleOutline: outline));
   }
 
-  /// Held to [kSubtitleRaises]' range, so a lift from an older or newer build
-  /// lands inside what this one offers.
+  /// Stored as a normalized vertical position: 0 is bottom, 0.5 is middle,
+  /// and 1 is top. The existing key is retained for upgrade compatibility.
   Future<void> setSubtitleRaise(double raise) async {
-    final value = raise
-        .clamp(kSubtitleRaises.first, kSubtitleRaises.last)
-        .toDouble();
+    final value = raise.clamp(0.0, 1.0).toDouble();
     await _repository.setPlayerSetting('player_sub_raise', value);
     _update((PlayerSettings c) => c.copyWith(subtitleRaise: value));
   }

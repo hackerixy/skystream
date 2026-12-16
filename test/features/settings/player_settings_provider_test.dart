@@ -761,7 +761,7 @@ void main() {
       await notifier.setSubtitleColor(0xFFFFEB3B);
       await notifier.setSubtitleBackground(0xFF303030, 0.8);
       await notifier.setSubtitleOutline(SubtitleOutline.thick);
-      await notifier.setSubtitleRaise(0.1);
+      await notifier.setSubtitleRaise(0.75);
       await notifier.setSubtitlePositionX(-0.35);
       await notifier.setSubtitlePositionY(0.42);
       await notifier.setSubtitleBold(true);
@@ -775,7 +775,7 @@ void main() {
         expect(settings.subtitleBackgroundColor, 0xFF303030);
         expect(settings.subtitleBackgroundOpacity, 0.8);
         expect(settings.subtitleOutline, SubtitleOutline.thick);
-        expect(settings.subtitleRaise, 0.1);
+        expect(settings.subtitleRaise, 0.75);
         expect(settings.subtitlePositionX, -0.35);
         expect(settings.subtitlePositionY, 0.42);
         expect(settings.subtitleBold, isTrue);
@@ -789,7 +789,7 @@ void main() {
       expect(storage.getPlayerSetting<int>('player_sub_bg'), 0xFF303030);
       expect(storage.getPlayerSetting<num>('player_sub_bg_opacity'), 0.8);
       expect(storage.getPlayerSetting<String>('player_sub_outline'), 'thick');
-      expect(storage.getPlayerSetting<num>('player_sub_raise'), 0.1);
+      expect(storage.getPlayerSetting<num>('player_sub_raise'), 0.75);
       expect(storage.getPlayerSetting<num>('player_sub_position_x'), -0.35);
       expect(storage.getPlayerSetting<num>('player_sub_position_y'), 0.42);
       expect(storage.getPlayerSetting<bool>('player_sub_bold'), isTrue);
@@ -821,14 +821,21 @@ void main() {
       expect(settings.subtitleEncoding, isEmpty);
     });
 
-    test('the lift, the text opacity and the encoding are held to what the '
-        'player offers', () async {
+    test('vertical position spans 0–100 and clamps safely', () async {
       final PlayerSettingsNotifier notifier = await notifierOf(boot());
 
-      await notifier.setSubtitleRaise(0.9);
-      expect(storage.getPlayerSetting<num>('player_sub_raise'), 0.2);
+      await notifier.setSubtitleRaise(0.5);
+      expect(storage.getPlayerSetting<num>('player_sub_raise'), 0.5);
+      await notifier.setSubtitleRaise(1.5);
+      expect(storage.getPlayerSetting<num>('player_sub_raise'), 1.0);
+      expect(notifier.state.requireValue.subtitleRaise, 1.0);
       await notifier.setSubtitleRaise(-1);
       expect(storage.getPlayerSetting<num>('player_sub_raise'), 0.0);
+
+      // The saved top position is restored when a fresh provider is built.
+      await notifier.setSubtitleRaise(1.0);
+      final PlayerSettings restored = await boot().read(playerSettingsProvider.future);
+      expect(restored.subtitleRaise, 1.0);
 
       await notifier.setSubtitlePositionX(-5);
       expect(storage.getPlayerSetting<num>('player_sub_position_x'), -0.9);

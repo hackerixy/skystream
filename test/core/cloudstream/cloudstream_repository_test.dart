@@ -246,7 +246,7 @@ void main() {
         extensionManagerProvider.overrideWith(_NoopExtensionManager.new),
         cloudStreamEngineHostProvider.overrideWithValue(host),
         keptAppVersionProvider.overrideWith((ref) async => '2.0.0 +5'),
-        if (settings != null) settingsRepositoryProvider.overrideWithValue(settings),
+        settingsRepositoryProvider.overrideWithValue(settings ?? _Settings()),
       ],
     );
     addTearDown(container.dispose);

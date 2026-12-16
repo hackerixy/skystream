@@ -193,7 +193,7 @@ jobs:
         # 3.2.0 requires Riverpod 3.5.0, so upgrade the lint and both Flutter
         # wrappers together; upgrading the lint alone leaves 3.1.9 locked.
         run: |
-          dart pub upgrade riverpod_lint flutter_riverpod hooks_riverpod
+          dart pub upgrade --unlock-transitive riverpod_lint flutter_riverpod hooks_riverpod
           dart pub deps --style=compact | grep -E 'riverpod(_lint| )|flutter_riverpod|hooks_riverpod'
           dart analyze --fatal-infos
 

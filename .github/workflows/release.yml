@@ -194,7 +194,7 @@ jobs:
     name: iOS Build (Unsigned)
     needs: [version, create_release]
     if: ${{ github.event.inputs.build_ios == 'true' }}
-    runs-on: macos-latest
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v7
       - name: Select Latest Xcode

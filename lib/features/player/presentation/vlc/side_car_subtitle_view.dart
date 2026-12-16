@@ -23,7 +23,6 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show Bidi;
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vlc_player/vlc_player.dart';
 
 import '../../../settings/presentation/player_settings_provider.dart';
@@ -68,45 +67,9 @@ class _SideCarSubtitleViewState extends State<SideCarSubtitleView> {
 
   List<SubtitleCue> _shown = const [];
 
-  // Normalized player coordinates survive portrait/landscape changes.
-  static const _positionXKey = 'player_subtitle_overlay_x';
-  static const _positionYKey = 'player_subtitle_overlay_y';
-  static const _scaleKey = 'player_subtitle_overlay_scale';
-  double _offsetX = 0;
-  double _offsetY = 0;
-  double _subtitleScale = 1;
-  double _scaleAtGestureStart = 1;
-  bool _layoutLoaded = false;
-
-  Future<void> _loadLayout() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      if (!mounted) return;
-      setState(() {
-        _offsetX =
-            (prefs.getDouble(_positionXKey) ?? 0).clamp(-0.9, 0.9).toDouble();
-        _offsetY =
-            (prefs.getDouble(_positionYKey) ?? 0).clamp(-0.9, 0.9).toDouble();
-        _subtitleScale =
-            (prefs.getDouble(_scaleKey) ?? 1).clamp(0.6, 2.5).toDouble();
-        _layoutLoaded = true;
-      });
-    } catch (_) {
-      if (mounted) setState(() => _layoutLoaded = true);
-    }
-  }
-
-  Future<void> _saveLayout() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setDouble(_positionXKey, _offsetX);
-    await prefs.setDouble(_positionYKey, _offsetY);
-    await prefs.setDouble(_scaleKey, _subtitleScale);
-  }
-
   @override
   void initState() {
     super.initState();
-    _loadLayout();
     _listen(widget.controller);
     widget.subtitles.addListener(_refresh);
     _refresh();
@@ -201,11 +164,11 @@ class _SideCarSubtitleViewState extends State<SideCarSubtitleView> {
     final top = band(SubtitlePlacement.top);
 
     return Transform.translate(
-      offset: Offset(_offsetX * area.width, _offsetY * area.height),
-      child: Transform.scale(
-        scale: _subtitleScale,
-        alignment: Alignment.center,
-        child: Stack(
+      offset: Offset(
+        widget.settings.subtitlePositionX * area.width,
+        widget.settings.subtitlePositionY * area.height,
+      ),
+      child: Stack(
           children: [
         if (top.isNotEmpty)
           Positioned(top: margin, left: side, right: side, child: _column(top, area)),
@@ -228,30 +191,11 @@ class _SideCarSubtitleViewState extends State<SideCarSubtitleView> {
           ),
           ],
         ),
-      ),
     );
   }
 
-  Widget _column(List<Widget> cues, Size area) => GestureDetector(
-    behavior: HitTestBehavior.opaque,
-    onScaleStart: (_) => _scaleAtGestureStart = _subtitleScale,
-    onScaleUpdate: (details) {
-      if (!_layoutLoaded || area.isEmpty) return;
-      setState(() {
-        _offsetX = (_offsetX + details.focalPointDelta.dx / area.width)
-            .clamp(-0.9, 0.9)
-            .toDouble();
-        _offsetY = (_offsetY + details.focalPointDelta.dy / area.height)
-            .clamp(-0.9, 0.9)
-            .toDouble();
-        _subtitleScale = (_scaleAtGestureStart * details.scale)
-            .clamp(0.6, 2.5)
-            .toDouble();
-      });
-    },
-    onScaleEnd: (_) => _saveLayout(),
-    child: Column(mainAxisSize: MainAxisSize.min, children: cues),
-  );
+  Widget _column(List<Widget> cues, Size area) =>
+      Column(mainAxisSize: MainAxisSize.min, children: cues);
 
   /// One cue: the text over its outline, in a box when the viewer asked for
   /// one - the preview's drawing, at the player's size.

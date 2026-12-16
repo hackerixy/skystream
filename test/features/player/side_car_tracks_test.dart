@@ -1008,7 +1008,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
       expect(
         tester.getBottomLeft(find.text('First').last).dy,
-        closeTo(low - 72, 0.01),
+        closeTo(low - 72 * kSubtitlePositionTravel, 0.01),
       );
 
       // The bars' 108 px and half a margin beat the lift's: the larger of

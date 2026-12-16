@@ -594,7 +594,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(store.stored['player_sub_raise'], 0.0);
-      expect(row('0'), findsOneWidget);
+      expect(row('0%'), findsOneWidget);
     });
   });
 }

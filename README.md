@@ -1,294 +1,146 @@
 # SkyStream
 
 <div align="center">
-  <a href="https://github.com/akashdh11/skystream/releases">
-    <img src="https://img.shields.io/github/downloads/akashdh11/skystream/total?style=for-the-badge&color=1f6feb" />
-  </a>
-  <a href="https://github.com/akashdh11/skystream/stargazers">
-    <img src="https://img.shields.io/github/stars/akashdh11/skystream?style=for-the-badge&color=f1c40f" />
-  </a>
-  <a href="https://github.com/akashdh11/skystream/releases">
-    <img src="https://img.shields.io/github/v/release/akashdh11/skystream?style=for-the-badge&color=f39c12" />
-  </a>
-  <a href="https://github.com/akashdh11/skystream/issues">
-    <img src="https://img.shields.io/github/issues/akashdh11/skystream?style=for-the-badge&color=e74c3c" />
-  </a>
-  <a href="https://github.com/akashdh11/skystream/issues?q=is%3Aissue+is%3Aclosed">
-    <img src="https://img.shields.io/github/issues-search/akashdh11/skystream?query=is%3Aissue+is%3Aclosed&style=for-the-badge&color=2ecc71" />
-  </a>
-  <a href="https://github.com/akashdh11/skystream/commits/main">
-    <img src="https://img.shields.io/github/last-commit/akashdh11/skystream?style=for-the-badge&color=17a2b8" />
-  </a>
+
+  **A cross-platform, extension-driven media client**
+
+  [![Unsigned iOS IPA](https://github.com/hackerixy/skystream/actions/workflows/ios-unsigned.yml/badge.svg?branch=master)](https://github.com/hackerixy/skystream/actions/workflows/ios-unsigned.yml)
+  [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
+  [![Flutter](https://img.shields.io/badge/Built%20with-Flutter-02569B?logo=flutter&logoColor=white)](https://flutter.dev/)
+
+  **Maintained fork by [Hackerixy](https://github.com/hackerixy)**  
+  [Source repository](https://github.com/hackerixy/skystream) · [Upstream project](https://github.com/akashdh11/skystream) · [Upstream releases](https://github.com/akashdh11/skystream/releases)
+
 </div>
 
+SkyStream is a modern media client inspired by CloudStream. It uses a plugin-based architecture to discover and play media from providers configured by the user. The project is built with Flutter and supports a range of desktop, mobile and TV environments.
 
+> **Important:** SkyStream does not include or host video sources. Users add their own extensions and are responsible for ensuring that their use of those extensions complies with applicable laws and copyright requirements.
 
-**⚠️ Warning: By default, this app doesn't provide any video sources; you have to install extensions to add functionality to the app.**
+---
 
-**A new, cross-platform media streaming application inspired by CloudStream.**
+## About this fork
 
-> **Note**: This project is an independent application built with Flutter. While it supports similar extension formats, it is a simplified, modern re-imagining and is **not** a direct clone or fork of the official client.
+This repository is a community-maintained fork of **[akashdh11/skystream](https://github.com/akashdh11/skystream)**. The upstream project remains the foundation of the application. This fork preserves that attribution and focuses its ongoing work on player improvements, subtitle usability, reliability, and a reproducible iOS build.
 
-**Please don't create illegal extensions or use any that host any copyrighted media.** This project does not condone copyright infringement.
+### Fork improvements
 
-## Community
+- **Interactive subtitle placement** — drag subtitles to reposition them and pinch to resize the on-screen overlay.
+- **Persistent subtitle layout** — save horizontal and vertical placement so the chosen layout is retained between playback sessions.
+- **External subtitle positioning** — apply saved vertical placement to side-loaded subtitle tracks as well as the native player overlay.
+- **Expanded subtitle appearance controls** — adjust text size and colour, background colour and opacity, vertical placement, outline, bold styling, font family, text opacity, and subtitle encoding.
+- **More precise positioning** — fine-grained vertical adjustment and a wider set of useful position presets.
+- **Remote and TV navigation** — subtitle settings use ordered focus traversal and explicit D-pad Up/Down navigation.
+- **Subtitle settings reliability** — reset behaviour, persistence, and player subtitle presentation are covered by focused tests.
+- **CI and iOS packaging** — a dedicated workflow installs dependencies, runs Dart analysis and Flutter tests, builds an unsigned iOS app, packages it as an IPA, and uploads the artifact.
 
-Join the discussion, get help, or find new extensions on our Telegram channel or Discord server:
+These changes are maintained in this fork; they should not be interpreted as claims that every item is part of the upstream project.
 
-<a href="https://t.me/+Ez5Vsv2pUUFjZmNl">
-  <img src="https://img.shields.io/badge/Telegram-Channel-blue?style=for-the-badge&logo=telegram">
-</a>
+## Build and CI status
 
-<br>
+The dedicated unsigned iOS workflow completed successfully on **17 December 2026**.
 
+| Check | Result |
+|:--|:--|
+| Xcode and macOS runner setup | Passed |
+| Flutter setup and dependency installation | Passed |
+| Dart analysis | Passed |
+| Flutter tests | Passed |
+| Unsigned iOS app build | Passed |
+| IPA packaging and artifact upload | Passed |
 
-<a href="https://discord.gg/73XGA8Mxn9">
-  <img src="https://invidget.switchblade.xyz/73XGA8Mxn9">
-</a>
+**Verified build:** [Unsigned iOS IPA — workflow run #27](https://github.com/hackerixy/skystream/actions/runs/50027134603)
 
+The workflow uses the `macos-15-intel` GitHub-hosted runner. The resulting unsigned IPA is published as the `skystream-ios-unsigned-ipa` workflow artifact. Open the run above and download it from the **Artifacts** section. Workflow artifacts are temporary and have an expiry date shown by GitHub.
 
-## Overview
+The IPA is **not App Store signed**. You must sign it with your own Apple developer credentials or use a compatible sideloading tool before installing it on a device.
 
-SkyStream is a modern, media streaming client. It draws inspiration from the versatile architecture of CloudStream but implements a custom, cross-platform JavaScript engine for extensions, enabling support for Android, iOS, and Desktop from a single codebase.
+## Features
 
-### Built With
+The application builds on SkyStream's upstream feature set, including:
 
-![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=for-the-badge&logo=Flutter&logoColor=white) ![Dart](https://img.shields.io/badge/dart-%230175C2.svg?style=for-the-badge&logo=dart&logoColor=white) ![Riverpod](https://img.shields.io/badge/Riverpod-%232D3748.svg?style=for-the-badge&logo=riverpod&logoColor=white) ![Hive](https://img.shields.io/badge/Hive-%23DE3027.svg?style=for-the-badge&logo=hive&logoColor=white)
+- Provider and extension-based media discovery.
+- SkyStream JavaScript plugins and supported CloudStream, Nuvio, and Stremio integrations.
+- Search and content discovery, including TMDB-powered metadata.
+- Video playback, episode navigation, playback controls, and watch progress.
+- External and online subtitle support, with configurable subtitle appearance.
+- Optional watch-list and progress synchronisation with supported tracking services.
+- Offline downloads and external-player integration.
+- Localisation and configurable application settings.
 
-### Screenshots
+Feature availability can vary by platform, provider, extension, and the capabilities of the selected media source.
 
-### 📱 Mobile
+## Platforms
 
-<p align="center">
-  <img src="screenshots/mobile/home.png" width="360" />
-    <img src="screenshots/mobile/discover.png" width="360" />
-  <img src="screenshots/mobile/details.png" width="360" />
-  <img src="screenshots/mobile/settings.png" width="360" />
-</p>
+SkyStream's cross-platform foundation comes from the upstream project. **This fork's currently maintained automated release workflow is focused on the unsigned iOS build.** The presence of platform support in the upstream application does not mean this fork currently publishes or tests a release for every platform.
 
-### 📺 Large screen
+| Platform | Project support | Fork CI focus |
+|:--|:--:|:--:|
+| Android / Android TV | Upstream-supported | Not currently packaged by this fork's release workflow |
+| iOS | Supported; sideloading required | Unsigned IPA build |
+| Windows | Upstream-supported | Not currently packaged by this fork's release workflow |
+| macOS | Upstream-supported | Not currently packaged by this fork's release workflow |
+| Linux | Upstream-supported | Not currently packaged by this fork's release workflow |
 
-<p align="center">
-  <img src="screenshots/tv/details_1.png" width="720" />
-  <img src="screenshots/tv/details_2.png" width="720" />
-</p>
+## Installing the iOS build
 
-## Supported Platforms
+1. Open the [latest successful unsigned iOS workflow run](https://github.com/hackerixy/skystream/actions/runs/50027134603).
+2. Download **`skystream-ios-unsigned-ipa`** from the run's Artifacts section.
+3. Use a compatible sideloading tool, such as [Sideloadly](https://sideloadly.io/) or [Impactor](https://impactor.khcrysalis.dev/), to sign and install the IPA.
+4. Follow the sideloading tool's instructions to trust the developer profile on your device if prompted.
 
-| Platform       |         Support          |
-|:---------------|:------------------------:|
-| **Android**    |            ✅             |
-| **Android TV** |            ✅             |
-| **iOS**        | ✅ (Sideloading required) |
-| **Windows**    |            ✅             |
-| **macOS**      |            ✅             |
-| **Linux**      |            ✅             |
+A free Apple account may have signing and provisioning limitations. The IPA provided by this workflow is unsigned and does not bypass Apple's signing requirements.
 
-## ✨ Features
+## Build from source
 
-💡 **SkyStream** is designed as a **scalable, plugin-driven, cross-platform streaming platform**—delivering flexibility, performance, and a seamless viewing experience across all devices.
+### Requirements
 
-### 🔎 Powerful Search & Discovery
-- 🔍 **Plugin-wise Search** – Search within specific providers for more accurate results  
-- 💡 **Smart Search Suggestions** – Get real-time suggestions while typing  
-- 🌐 **Advanced Discovery (TMDB Integration)** – Explore trending, popular, and filtered content  
-- 🎯 **Custom Home Experience** – Set Explore as your default landing screen  
-- 🌍 **Multi-language Filtering** – Discover content across 40+ languages
+- Flutter SDK (the iOS workflow currently pins Flutter **3.47.7**).
+- Xcode and the iOS SDK for iOS builds.
+- Git and the platform tooling required by Flutter.
 
-### 🎬 Advanced Streaming Experience
-- 📺 **Live Streaming Support** – Watch live content with improved reliability  
-- ▶️ **Resume Playback** – Continue watching from where you left off  
-- ⏩ **Playback Speed Control** – Adjust speed to your preference  
-- 🎚️ **Default Quality Selection** – Set preferred streaming quality  
-- 📑 **Episode Overlay** – Browse and switch episodes inside the player  
-- 🔍 **Detailed Loading Insights** – View source details while content loads
+### Get the source
 
-### 🔗 Integrations & Tracking
-- 🔄 **Multi-Tracker Sync** – Keep your watch list and progress synchronized across **Trakt**, **Simkl**, **MyAnimeList (MAL)**, and **AniList**
-- ⏭️ **Smart Skip (Intro/Outro)** – Seamlessly skip intro and outro sequences using **IntroDB** and **Anime Skip** integration
-
-### 🧩 Extensions: SkyStream, CloudStream, Nuvio & Stremio
-SkyStream plays from four kinds of extensions, side by side. Install and manage each of them in **Settings → Extensions**.
-- 🔌 **SkyStream plugins** – SkyStream's own JavaScript providers. One plugin can carry several providers, follow a site to its new domain, and log what it does in the app's developer tools
-- ☁️ **CloudStream extensions** – Run CloudStream `.cs3` extensions on Android, iOS, macOS, Windows and Linux. Add a repository by its URL, a `cloudstreamrepo://` link or a shortcode
-- 🕸️ **Nuvio plugins** – Nuvio's scrapers find streams for the movies and shows you open from TMDB, listed together so you pick one
-- 🧱 **Stremio add-ons** – Install any add-on by its manifest URL or from the community directory
-- 🔎 **One search for all of them** – A single search bar covers SkyStream, CloudStream, Stremio and Nuvio, with a section per source and every result tagged with where it came from
-
-### 💬 Subtitles & Content Flexibility
-- 🌍 **External Subtitles Support** – Integrated with:
-  - OpenSubtitles  
-  - SubDL  
-  - Subsource  
-- 📝 **Subtitle Styling** – Customizable font size and colors
-
-### 📥 Offline & External Playback
-- ⬇️ **Download Content** – Watch offline anytime  
-- 🎥 **External Player Support** – Play content in your preferred media player
-
-### 📺 Cross-Platform Support
-- 📱 Android & iOS  
-- 💻 macOS, Windows & Linux  
-- 📺 Android TV + tvOS (Apple TV) support
-
-### ⚡ Performance & Reliability
-- 🚀 **Optimized Performance** – Faster load times and smoother UI  
-- 🧠 **New JavaScript Engine (`quick_js_ng`)** – Better execution and compatibility  
-- 🌐 **DNS over HTTPS** – Bypass ISP restrictions for improved access  
-- 📉 **Reduced App Size** – Lightweight and efficient  
-- 🔧 **Stability Improvements** – Enhanced reliability across all platforms
-
-### 🎨 Modern UI/UX
-- 🎨 **Clean & Modern Interface** – Redesigned Home and Details screens  
-- 🧭 **Improved Navigation** – Explore-based content discovery  
-- 🌗 **Theme Improvements** – Better light mode and UI consistency  
-- 🖥️ **Enhanced Desktop Experience** – Improved windowed mode support
-
-### 🌍 Global Accessibility
-- 🌐 **40+ Language Support** – Fully localized experience  
-- 🎯 **Region-aware Discovery** – Content tailored to global audiences
-
-## 📥 Installation
-
-Download the latest version from the **[Releases Page](https://github.com/akashdh11/skystream/releases/latest)**.
-
-### 🤖 Android / Android TV
-1. Download the `skystream-android-arm64-v8a-vX.Y.Z.apk` (recommended for most modern phones) or `skystream-android-armeabi-v7a-vX.Y.Z.apk` (for TV) from Releases.
-2. Open the file and tap **Install**.
-   - *Note: You may need to allow "Install from Unknown Sources" in your browser settings.*
-3. Open SkyStream and install extensions via **Settings > Extensions**.
-
-### 🍏 iOS (Sideloading)
-SkyStream is not on the App Store. You must **sideload** it using a computer.
-
-**Requirements:**
-- A Computer (Windows or macOS)
-- [Impactor](https://impactor.khcrysalis.dev/) (Free and OpenSource) or [Sideloadly](https://sideloadly.io/) (Free)
-- [iTunes](https://support.apple.com/en-us/106372) (if on Windows)
-
-**Guide**
-- [Impactor Guide](https://impactor.khcrysalis.dev/docs/getting-started/installing/)
-- [Sideloadly Video Guide](https://www.youtube.com/watch?v=vqTsavQc3lQ)
-
-**Steps:**
-1. Download `skystream-ios-unsigned-vX.Y.Z.ipa` from the [Releases Page](https://github.com/akashdh11/skystream/releases/latest).
-2. Open **Impactor** or **Sideloadly** on your computer.
-3. Connect your iPhone/iPad via USB.
-4. Drag the `.ipa` file into the Sideloadly window.
-5. Enter your **Apple ID** in the configured field.
-6. Click **Start**.
-7. Once finished, the app will appear on your home screen.
-8. On your device, go to **Settings > General > VPN & Device Management**, tap your email, and select **Trust**.
-9. Set up Wi-Fi sync to automatically refresh your apps in the background
-
-### 💻 Windows / macOS
-1. Download the file for your system from Releases:
-   - **Windows (x64):** the `SkyStream-Windows-x64-Setup` installer (`.exe`), or `skystream-windows-x64-vX.Y.Z.zip` to run without installing.
-   - **macOS:** `skystream-macos-arm64-vX.Y.Z.dmg` for Apple silicon, `skystream-macos-x64-vX.Y.Z.dmg` for Intel (a `.zip` of each is there too).
-2. Install the app.
-3. Run it from your app launcher.
-   - *macOS Note: If you see an “Unidentified Developer” warning, go to Settings → Privacy & Security and click Open Anyway to allow the app (one-time step).*
-
-### 🐧 Linux
-Each release has three Linux downloads, for **x64** and **arm64** (`skystream-linux-x64-…`, `skystream-linux-arm64-…`). They need glibc 2.35 or newer: Ubuntu 22.04, Debian 12, Fedora 36 or later.
-
-| File | For |
-|:-----|:----|
-| `skystream-linux-<arch>-vX.Y.Z.deb` | Debian, Ubuntu and their derivatives. Installs everything SkyStream needs. |
-| `skystream-linux-<arch>-vX.Y.Z.AppImage` | Any distribution. Runs without installing. |
-| `skystream-linux-<arch>-vX.Y.Z.tar.gz` | Any distribution, unpacked wherever you like. |
-
-**`.deb`** – apt installs SkyStream with VLC, WebKitGTK and the other libraries it needs:
 ```bash
-sudo apt install ./skystream-linux-x64-vX.Y.Z.deb
-```
-
-**AppImage** – make it executable, then run it:
-```bash
-chmod +x skystream-linux-x64-vX.Y.Z.AppImage
-./skystream-linux-x64-vX.Y.Z.AppImage
-```
-*On a system without FUSE (some containers), run it with `--appimage-extract-and-run`.*
-
-**`.tar.gz`** – unpack it and run `skystream` from the folder:
-```bash
-mkdir -p ~/skystream
-tar -xzf skystream-linux-x64-vX.Y.Z.tar.gz -C ~/skystream
-~/skystream/skystream
-```
-
-The AppImage and the `.tar.gz` use VLC, WebKitGTK 4.1, GTK 3 and libsecret from your system, and the AppImage tells you if one is missing. On Debian or Ubuntu:
-```bash
-sudo apt install libvlc5 vlc-plugin-base libwebkit2gtk-4.1-0 libgtk-3-0 libsecret-1-0
-```
-
-## 🛠️ Build from Source
-
-To set up the development environment, clone the repository and run the setup commands. Detailed instructions for environment configuration, platform-specific builds, and project architecture can be found in our contributor guide:
-
-👉 **[CONTRIBUTING.md](docs/CONTRIBUTING.md)**
-
-### Quick Start
-```bash
-git clone https://github.com/akashdh11/skystream.git
+git clone https://github.com/hackerixy/skystream.git
 cd skystream
 flutter pub get
 flutter gen-l10n
 dart run build_runner build --delete-conflicting-outputs
-flutter run
+flutter analyze
+flutter test
 ```
 
-Desktop builds need a JDK 17 or newer: CloudStream extensions run on Java on macOS, Windows and Linux (see [CONTRIBUTING.md](docs/CONTRIBUTING.md)).
+### Build an unsigned iOS app
 
-**Pigeon** – the challenge browser's platform bindings (`packages/challenge_browser`) are generated by Pigeon and committed, so a fresh clone builds without running it. Only after changing `packages/challenge_browser/pigeons/messages.dart`, regenerate its Dart, Kotlin, Swift, C++ and GObject files together:
+On macOS with Xcode installed:
+
 ```bash
-cd packages/challenge_browser
-dart run pigeon --input pigeons/messages.dart
+flutter build ios --release --no-codesign
 ```
 
-## 🤝 Contributing
+The repository's [unsigned iOS workflow](.github/workflows/ios-unsigned.yml) contains the complete automated build and IPA packaging steps, including the configured Dart defines and artifact upload.
 
-We welcome contributions of all kinds! Whether you are fixing a bug, adding a feature, or helping with translations, your help is appreciated.
+For architecture and platform-specific contributor guidance, see the upstream [contributor documentation](https://github.com/akashdh11/skystream/blob/main/docs/CONTRIBUTING.md).
 
-- **Found a bug?** Report it on our **[GitHub Issues](https://github.com/akashdh11/skystream/issues)** page.
-- **Want to translate?** See our **[Translation Guide](docs/CONTRIBUTING_TRANSLATIONS.md)**.
-- **Want to build a plugin?** Check the **[Extension Guide](https://github.com/akashdh11/skystream-tools/blob/main/DEVELOPER.md)**.
-- **Need help?** Join the community on **[Discord](https://discord.gg/73XGA8Mxn9)** or **[Telegram](https://t.me/+Ez5Vsv2pUUFjZmNl)**.
+## Contributing and support
 
----
+Issues and contributions related to this fork can be opened in the [Hackerixy SkyStream repository](https://github.com/hackerixy/skystream).
 
-## FAQ
+For general application questions and upstream project discussions, consult the [upstream repository](https://github.com/akashdh11/skystream) and its community resources:
 
-<details>
-<summary><b>How do I install extensions?</b></summary>
-SkyStream uses `.sky` or `.js` extension files. You can install them by navigating to <b>Settings > Extensions > Add Repository</b> and entering a repository URL (e.g., using a shortcode).
-</details>
+- [Upstream issues](https://github.com/akashdh11/skystream/issues)
+- [Upstream Discord](https://discord.gg/73XGA8Mxn9)
+- [Upstream Telegram](https://t.me/+Ez5Vsv2pUUFjZmNl)
 
-<details>
-<summary><b>Where is the media stored?</b></summary>
-SkyStream is a streaming client and does not host any content. All media is streamed directly from the third-party extensions you install.
-</details>
+## Credits and attribution
 
+- **Original project and upstream maintainer:** [akashdh11 / SkyStream](https://github.com/akashdh11/skystream). This fork is built on the upstream project's work and retains its project identity and attribution.
+- **Fork maintenance and changes documented here:** [Hackerixy](https://github.com/hackerixy).
+- **Underlying technologies and integrations:** Flutter, Dart, Riverpod, VLC, CloudStream-compatible extensions, TMDB, and the other projects acknowledged in the source tree and their respective documentation.
 
-## Star History
-
-## Star History
-
-<a href="https://star-history.dera.page/#akashdh11/skystream&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://star-history.dera.page/svg?repos=akashdh11/skystream&type=date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://star-history.dera.page/svg?repos=akashdh11/skystream&type=Date" />
-   <img alt="Star History Chart" src="https://star-history.dera.page/svg?repos=akashdh11/skystream&type=Date" />
- </picture>
-</a>
-
-
-## Contributors
-
-<a href="https://github.com/akashdh11/skystream/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=akashdh11/skystream" />
-</a>
+Please refer to the upstream repository for its original contributor history. All third-party projects and integrations remain the property of their respective authors.
 
 ## License
 
-SkyStream is licensed under the [GNU General Public License v3.0](LICENSE) (GPL-3.0-only). 
+This project is distributed under the **GNU General Public License v3.0 (GPL-3.0)**. See [LICENSE](LICENSE) for the full license text. The fork retains the upstream project's license; preserve applicable copyright and license notices when redistributing or modifying the code.

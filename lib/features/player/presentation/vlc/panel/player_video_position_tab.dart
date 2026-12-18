@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../../l10n/generated/app_localizations.dart';
+
 import '../../../../settings/presentation/player_settings_provider.dart';
 
 /// The live settings binding passed into the player panel, which is a route
@@ -32,24 +34,20 @@ class PlayerVideoPositionTab extends StatelessWidget {
         final position = settings.portraitVideoPositionY
             .clamp(-0.45, 0.45)
             .toDouble();
-        final label = position.abs() < 0.005
-            ? 'Centre'
-            : position < 0
-            ? 'Higher'
-            : 'Lower';
+        final label = '${(position * 100).round()}%';
         return ListView(
           padding: const EdgeInsets.fromLTRB(20, 24, 20, 28),
           children: [
             const Icon(Icons.crop_free_rounded, size: 34),
             const SizedBox(height: 12),
             const Text(
-              'Video position',
+              AppLocalizations.of(context)!.verticalPosition,
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 6),
             Text(
-              'Move the picture up or down in portrait mode.',
+              AppLocalizations.of(context)!.subtitlePosition,
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -58,7 +56,7 @@ class PlayerVideoPositionTab extends StatelessWidget {
             const SizedBox(height: 28),
             Row(
               children: [
-                const Text('Up'),
+                const Icon(Icons.arrow_upward_rounded, size: 18),
                 Expanded(
                   child: Slider(
                     value: position,
@@ -70,7 +68,7 @@ class PlayerVideoPositionTab extends StatelessWidget {
                     onChangeEnd: binding.onChangeEnd,
                   ),
                 ),
-                const Text('Down'),
+                const Icon(Icons.arrow_downward_rounded, size: 18),
               ],
             ),
             Center(
@@ -88,7 +86,7 @@ class PlayerVideoPositionTab extends StatelessWidget {
                       binding.onChangeEnd(0);
                     },
               icon: const Icon(Icons.restart_alt_rounded),
-              label: const Text('Restore default position'),
+              label: Text(AppLocalizations.of(context)!.resetToDefault),
             ),
           ],
         );

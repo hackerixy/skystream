@@ -48,6 +48,8 @@
   "titlePositionBelowPoster": "Below Poster",
   "titlePositionInsidePoster": "Inside Poster",
   "player": "Player",
+  "video": "Video",
+  "portraitVideoPosition": "Video position",
   "defaultPlayer": "Default Player",
   "leftGesture": "Left Gesture",
   "rightGesture": "Right Gesture",

@@ -116,6 +116,7 @@ class PlayerSettings {
 
   /// Normalized vertical subtitle position, from -0.9 (top) to 0.9 (bottom).
   final double subtitlePositionY;
+  final double portraitVideoPositionY;
 
   /// Whether the letters are bold.
   ///
@@ -230,6 +231,7 @@ class PlayerSettings {
     this.subtitleRaise = 0.0,
     this.subtitlePositionX = 0.0,
     this.subtitlePositionY = 0.0,
+    this.portraitVideoPositionY = 0.0,
     this.subtitleBold = false,
     this.subtitleFont = SubtitleFont.standard,
     this.subtitleTextOpacity = 1.0,
@@ -274,6 +276,7 @@ class PlayerSettings {
     double? subtitleRaise,
     double? subtitlePositionX,
     double? subtitlePositionY,
+    double? portraitVideoPositionY,
     bool? subtitleBold,
     SubtitleFont? subtitleFont,
     double? subtitleTextOpacity,
@@ -321,6 +324,7 @@ class PlayerSettings {
       subtitleRaise: subtitleRaise ?? this.subtitleRaise,
       subtitlePositionX: subtitlePositionX ?? this.subtitlePositionX,
       subtitlePositionY: subtitlePositionY ?? this.subtitlePositionY,
+      portraitVideoPositionY: portraitVideoPositionY ?? this.portraitVideoPositionY,
       subtitleBold: subtitleBold ?? this.subtitleBold,
       subtitleFont: subtitleFont ?? this.subtitleFont,
       subtitleTextOpacity: subtitleTextOpacity ?? this.subtitleTextOpacity,
@@ -454,6 +458,10 @@ class PlayerSettingsNotifier extends _$PlayerSettingsNotifier {
         (storage.getPlayerSetting('player_sub_position_y') as num?)
             ?.toDouble() ??
         0.0;
+    final portraitVideoPositionY =
+        (storage.getPlayerSetting('player_portrait_video_position_y') as num?)
+            ?.toDouble() ??
+        0.0;
     final subBold =
         storage.getPlayerSetting<bool>(
           'player_sub_bold',
@@ -577,6 +585,7 @@ class PlayerSettingsNotifier extends _$PlayerSettingsNotifier {
       subtitleRaise: subRaise,
       subtitlePositionX: subPositionX.clamp(-0.9, 0.9).toDouble(),
       subtitlePositionY: subPositionY.clamp(-0.9, 0.9).toDouble(),
+      portraitVideoPositionY: portraitVideoPositionY.clamp(-0.45, 0.45).toDouble(),
       subtitleBold: subBold,
       subtitleFont: subFont,
       subtitleTextOpacity: subTextOpacity,
@@ -839,6 +848,12 @@ class PlayerSettingsNotifier extends _$PlayerSettingsNotifier {
     final value = position.clamp(-0.9, 0.9).toDouble();
     await _repository.setPlayerSetting('player_sub_position_y', value);
     _update((PlayerSettings c) => c.copyWith(subtitlePositionY: value));
+  }
+
+  Future<void> setPortraitVideoPositionY(double position) async {
+    final value = position.clamp(-0.45, 0.45).toDouble();
+    await _repository.setPlayerSetting('player_portrait_video_position_y', value);
+    _update((PlayerSettings c) => c.copyWith(portraitVideoPositionY: value));
   }
 
   Future<void> setSubtitleBold(bool bold) async {

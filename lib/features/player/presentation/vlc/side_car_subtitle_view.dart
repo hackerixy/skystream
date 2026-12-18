@@ -150,7 +150,7 @@ class _SideCarSubtitleViewState extends State<SideCarSubtitleView> {
     final side = area.width * _kSideMargin;
     // The viewer's lift, a share of the frame as libVLC's is of the picture.
     // Bottom lines only: a line placed at the top or the middle stays there.
-    final rest = margin + widget.settings.subtitleRaise.clamp(0.0, 1.0) *
+    final rest = margin + widget.settings.subtitleRaise.clamp(0.0, 5.0) *
         kSubtitlePositionTravel *
         frame;
 

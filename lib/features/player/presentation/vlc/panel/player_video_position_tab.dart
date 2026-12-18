@@ -43,7 +43,10 @@ class PlayerVideoPositionTab extends StatelessWidget {
             Text(
               AppLocalizations.of(context)!.portraitVideoPosition,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+              style: const TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+              ),
             ),
             const SizedBox(height: 28),
             Row(

@@ -58,7 +58,7 @@ import 'player_sources_tab.dart';
 import 'player_subtitle_style_page.dart';
 import 'player_tracks_tab.dart';
 import 'player_video_position_tab.dart';
-import '../../../../../settings/presentation/player_settings_provider.dart';
+import '../../../../settings/presentation/player_settings_provider.dart';
 import '../../../../../shared/focus/app_focus.dart';
 
 export 'player_panel_data.dart'

@@ -153,7 +153,7 @@ void main() {
       expect(look.raise, closeTo(0.088, 0.000001));
     });
 
-    test('maps 0, 50 and 100 to the usable bottom-to-top range', () {
+    test('maps the original range and permits 500 percent travel', () {
       double raised(double position) => subtitleLookFrom(
         PlayerSettings(subtitleRaise: position),
         createdRelativeSize: 24,
@@ -162,6 +162,7 @@ void main() {
       expect(raised(0), 0);
       expect(raised(0.5), closeTo(0.44, 0.000001));
       expect(raised(1), closeTo(0.88, 0.000001));
+      expect(raised(5), closeTo(4.4, 0.000001));
     });
 
     test('a box at zero opacity is no box, whatever its colour', () {

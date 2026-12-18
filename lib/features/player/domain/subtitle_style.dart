@@ -17,9 +17,9 @@ import 'package:vlc_player/vlc_player.dart';
 
 import '../../settings/presentation/player_settings_provider.dart';
 
-/// Leave a small edge margin at the top and bottom while mapping the
-/// viewer's 0–100 position across the usable picture height. This keeps 100
-/// (top) visible instead of pushing the subtitle completely off-screen.
+/// Leave a small edge margin at the top and bottom for the original 0–100
+/// range. The extended 0–500 range deliberately permits moving subtitles
+/// beyond the picture edge when a viewer needs a larger adjustment.
 const double kSubtitlePositionTravel = 0.88;
 
 /// VLC's relative font size is inverted and scale-free: the rendered height is
@@ -112,7 +112,7 @@ VlcSubtitleLook subtitleLookFrom(
     backgroundOpacity:
         (settings.subtitleBackgroundOpacity.clamp(0.0, 1.0) * 255).round(),
     outlineThickness: subtitleOutlineThickness(settings.subtitleOutline),
-    raise: settings.subtitleRaise.clamp(0.0, 1.0) * kSubtitlePositionTravel,
+    raise: settings.subtitleRaise.clamp(0.0, 5.0) * kSubtitlePositionTravel,
   );
 }
 

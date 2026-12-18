@@ -57,6 +57,8 @@ import 'player_quality_tab.dart';
 import 'player_sources_tab.dart';
 import 'player_subtitle_style_page.dart';
 import 'player_tracks_tab.dart';
+import 'player_video_position_tab.dart';
+import '../../../../../settings/presentation/player_settings_provider.dart';
 import '../../../../../shared/focus/app_focus.dart';
 
 export 'player_panel_data.dart'
@@ -64,7 +66,7 @@ export 'player_panel_data.dart'
 export 'player_subtitle_style_page.dart' show SubtitleStyleBinding;
 
 /// The panel's tabs, in the order they are shown.
-enum PlayerPanelTab { sources, quality, audio, subtitles, episodes, files }
+enum PlayerPanelTab { sources, quality, audio, subtitles, videoPosition, episodes, files }
 
 /// Which tabs the panel would show for these lists. The panel strip and the
 /// bottom-bar buttons both read this, so a button can never open a tab that
@@ -130,6 +132,7 @@ Future<void> showPlayerPanel(
   SideCarSubtitles? sideCars,
   ValueChanged<VlcTrackDescription>? onAudioPicked,
   SubtitleStyleBinding? subtitleStyle,
+  VideoPositionBinding? videoPosition,
 }) {
   return Navigator.of(context).push<void>(
     _PlayerPanelRoute(
@@ -150,6 +153,7 @@ Future<void> showPlayerPanel(
           sideCars: sideCars,
           onAudioPicked: onAudioPicked,
           subtitleStyle: subtitleStyle,
+          videoPosition: videoPosition,
           onClose: () => Navigator.of(routeContext).pop(),
         );
       },
@@ -262,6 +266,7 @@ class PlayerPanel extends StatefulWidget {
     this.sideCars,
     this.onAudioPicked,
     this.subtitleStyle,
+    this.videoPosition,
     super.key,
   });
 
@@ -305,6 +310,9 @@ class PlayerPanel extends StatefulWidget {
   /// The viewer's subtitle settings, for the Subtitles tab's Subtitle style
   /// page - see [PlayerTracksTab.subtitleStyle].
   final SubtitleStyleBinding? subtitleStyle;
+
+  /// Portrait video positioning controls, available only on iOS.
+  final VideoPositionBinding? videoPosition;
 
   @override
   State<PlayerPanel> createState() => _PlayerPanelState();
@@ -476,7 +484,8 @@ class _PlayerPanelState extends State<PlayerPanel> {
   /// The tabs [data] would show, in enum order - the same helper the bottom
   /// bar reads.
   List<PlayerPanelTab> _tabsOf(PanelData data) {
-    final tabs = data.tabs;
+    final tabs = <PlayerPanelTab>{...data.tabs};
+    if (widget.videoPosition != null) tabs.add(PlayerPanelTab.videoPosition);
     return PlayerPanelTab.values.where(tabs.contains).toList(growable: false);
   }
 
@@ -826,6 +835,7 @@ class _PlayerPanelState extends State<PlayerPanel> {
     PlayerPanelTab.quality => l10n.playerQuality,
     PlayerPanelTab.audio => l10n.audio,
     PlayerPanelTab.subtitles => l10n.subtitles,
+    PlayerPanelTab.videoPosition => 'Video',
     PlayerPanelTab.episodes => l10n.episodes,
     PlayerPanelTab.files => l10n.playerFiles,
   };
@@ -891,6 +901,8 @@ class _PlayerPanelState extends State<PlayerPanel> {
           autofocus:
               widget.focusOnOpen && (!_switchedTab || _reloadedSinceSwitch),
         );
+      case PlayerPanelTab.videoPosition:
+        return PlayerVideoPositionTab(binding: widget.videoPosition!);
       case PlayerPanelTab.episodes:
         return PlayerEpisodesTab(
           episodes: data.episodes,

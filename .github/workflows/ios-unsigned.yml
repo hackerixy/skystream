@@ -17,6 +17,7 @@ on:
       - 'test/features/player/screen_subtitle_look_test.dart'
       - 'test/features/player/subtitle_style_test.dart'
       - 'test/features/player/player_subtitle_style_page_test.dart'
+      - 'test/features/player/player_panel_tabs_test.dart'
       - 'test/features/player/side_car_tracks_test.dart'
       - 'test/features/settings/subtitle_appearance_settings_test.dart'
       - 'test/core/cloudstream/cloudstream_repository_test.dart'

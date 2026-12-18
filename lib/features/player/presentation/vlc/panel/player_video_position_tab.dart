@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 
 import '../../../../settings/presentation/player_settings_provider.dart';
 
@@ -51,7 +51,9 @@ class PlayerVideoPositionTab extends StatelessWidget {
             Text(
               'Move the picture up or down in portrait mode.',
               textAlign: TextAlign.center,
-              style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
             const SizedBox(height: 28),
             Row(

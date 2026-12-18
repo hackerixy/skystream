@@ -3689,7 +3689,10 @@ class _VlcPlayerScreenState extends ConsumerState<VlcPlayerScreen>
         settings: _playerSettings,
         notifier: () => _read(playerSettingsProvider.notifier),
       ),
-      videoPosition: defaultTargetPlatform == TargetPlatform.iOS && !isTv
+      videoPosition:
+          defaultTargetPlatform == TargetPlatform.iOS &&
+              !isTv &&
+              MediaQuery.orientationOf(context) == Orientation.portrait
           ? VideoPositionBinding(
               settings: _playerSettings,
               onChanged: (value) => _read(

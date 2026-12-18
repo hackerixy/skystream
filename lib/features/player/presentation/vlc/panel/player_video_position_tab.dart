@@ -9,10 +9,12 @@ class VideoPositionBinding {
   const VideoPositionBinding({
     required this.settings,
     required this.onChanged,
+    required this.onChangeEnd,
   });
 
   final ValueListenable<PlayerSettings> settings;
   final ValueChanged<double> onChanged;
+  final ValueChanged<double> onChangeEnd;
 }
 
 /// iOS portrait picture placement. Slider changes update the player live;
@@ -63,6 +65,7 @@ class PlayerVideoPositionTab extends StatelessWidget {
                     divisions: 90,
                     label: label,
                     onChanged: binding.onChanged,
+                    onChangeEnd: binding.onChangeEnd,
                   ),
                 ),
                 const Text('Down'),
@@ -76,7 +79,12 @@ class PlayerVideoPositionTab extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             OutlinedButton.icon(
-              onPressed: position == 0 ? null : () => binding.onChanged(0),
+              onPressed: position == 0
+                  ? null
+                  : () {
+                      binding.onChanged(0);
+                      binding.onChangeEnd(0);
+                    },
               icon: const Icon(Icons.restart_alt_rounded),
               label: const Text('Restore default position'),
             ),

@@ -859,21 +859,24 @@ void main() {
       expect(settings.subtitleEncoding, isEmpty);
     });
 
-    test('vertical position spans 0–100 and clamps safely', () async {
+    test('vertical position spans 0–500 and clamps safely', () async {
       final PlayerSettingsNotifier notifier = await notifierOf(boot());
 
       await notifier.setSubtitleRaise(0.5);
       expect(storage.getPlayerSetting<num>('player_sub_raise'), 0.5);
       await notifier.setSubtitleRaise(1.5);
-      expect(storage.getPlayerSetting<num>('player_sub_raise'), 1.0);
-      expect(notifier.state.requireValue.subtitleRaise, 1.0);
+      expect(storage.getPlayerSetting<num>('player_sub_raise'), 1.5);
+      expect(notifier.state.requireValue.subtitleRaise, 1.5);
+      await notifier.setSubtitleRaise(6.0);
+      expect(storage.getPlayerSetting<num>('player_sub_raise'), 5.0);
+      expect(notifier.state.requireValue.subtitleRaise, 5.0);
       await notifier.setSubtitleRaise(-1);
       expect(storage.getPlayerSetting<num>('player_sub_raise'), 0.0);
 
-      // The saved top position is restored when a fresh provider is built.
-      await notifier.setSubtitleRaise(1.0);
+      // The saved extended position is restored when a fresh provider is built.
+      await notifier.setSubtitleRaise(5.0);
       final PlayerSettings restored = await boot().read(playerSettingsProvider.future);
-      expect(restored.subtitleRaise, 1.0);
+      expect(restored.subtitleRaise, 5.0);
 
       await notifier.setSubtitlePositionX(-5);
       expect(storage.getPlayerSetting<num>('player_sub_position_x'), -0.9);

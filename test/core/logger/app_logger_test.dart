@@ -176,6 +176,9 @@ void main() {
       // An unbounded quantifier in front of the keyword alternation backtracks
       // quadratically: measured at 8.3 s for this input, on the UI thread.
       final String haystack = 'x' * 20000;
+      // Compile the regular expressions before measuring; the first call can
+      // include lazy runtime initialization unrelated to the scan itself.
+      redactSecrets('warm-up');
       final Stopwatch sw = Stopwatch()..start();
       final String out = redactSecrets(haystack);
       sw.stop();

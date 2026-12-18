@@ -2372,6 +2372,12 @@ class _VlcPlayerControlsState extends ConsumerState<VlcPlayerControls> {
     PlayerSettings settings, {
     required bool isTv,
   }) {
+    // Portrait iOS places the complete transport/control bar directly
+    // below the title bar. Landscape and every non-iOS form factor retain the
+    // original edge-to-edge layout.
+    final portraitIos = !isTv &&
+        defaultTargetPlatform == TargetPlatform.iOS &&
+        MediaQuery.orientationOf(context) == Orientation.portrait;
     // Deliberately the chrome's own answer and not [_chromeShowing]: this
     // drives focus and hit testing, and behind an open panel the bars have to
     // stay focusable even though they are not painted. The panel is a route,
@@ -2407,7 +2413,8 @@ class _VlcPlayerControlsState extends ConsumerState<VlcPlayerControls> {
                   ),
                 ),
               ),
-              const Expanded(child: SizedBox.expand()),
+              if (!portraitIos)
+                const Expanded(child: SizedBox.expand()),
               _fading(
                 _absorbGestures(
                   _holdWhileHovered(
@@ -2452,6 +2459,8 @@ class _VlcPlayerControlsState extends ConsumerState<VlcPlayerControls> {
                   ),
                 ),
               ),
+              if (portraitIos)
+                const Expanded(child: SizedBox.expand()),
             ],
           ),
         ),

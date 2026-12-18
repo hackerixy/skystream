@@ -1,4 +1,5 @@
 name: Build Unsigned iOS IPA
+# iOS-only validation and unsigned IPA packaging.
 
 on:
   workflow_dispatch:

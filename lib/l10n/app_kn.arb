@@ -551,7 +551,7 @@
   "playerSourceUnplayable": "ಪ್ಲೇ ಆಗಲಿಲ್ಲ",
   "playerSourceCannotSeek": "ಸೀಕ್ ಆಗುವುದಿಲ್ಲ",
   "playerSourceNotVideo": "ವೀಡಿಯೊ ಅಲ್ಲ",
-"addonSourcesSearchTooltip": "Search links",
+  "addonSourcesSearchTooltip": "Search links",
   "addonSourcesCloseSearchTooltip": "Close search",
   "addonSourcesSearchHint": "Add-on, provider, quality…",
   "addonSourcesNoMatchFilter": "No links match. Clear search or try \"All\".",
@@ -659,5 +659,7 @@
   "devQoeLog": "QoE ಲಾಗ್",
   "devQoeLogSubtitle": "ಪ್ಲೇಬ್ಯಾಕ್ ಸಮಯಗಳನ್ನು ಆ್ಯಪ್ ಲಾಗ್‌ಗೆ ಬರೆಯುತ್ತದೆ",
   "playerGoLive": "ಲೈವ್‌ಗೆ ಹೋಗಿ",
-  "playerBehindLive": "ಲೈವ್‌ಗಿಂತ {time} ಹಿಂದೆ"
+  "playerBehindLive": "ಲೈವ್‌ಗಿಂತ {time} ಹಿಂದೆ",
+  "video": "ವೀಡಿಯೊ",
+  "portraitVideoPosition": "ವೀಡಿಯೊ ಸ್ಥಾನ"
 }

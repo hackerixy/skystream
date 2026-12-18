@@ -645,7 +645,7 @@ final class VlcPlayerPlatformView: NSObject, VLCMediaPlayerDelegate {
       raise
     )
     let height = Double(mediaPlayer.videoSize.height)
-    let margin = raise > 0 && height > 0 ? Int((min(raise, 0.5) * height).rounded()) : 0
+    let margin = raise > 0 && height > 0 ? Int((min(raise, 5.0) * height).rounded()) : 0
     return VlcTextureRenderer.applySubtitleLook(
       to: mediaPlayer,
       textScale: textScale,

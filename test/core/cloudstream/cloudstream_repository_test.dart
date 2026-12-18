@@ -703,8 +703,23 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 1));
     }
     expect(container.read(cloudStreamRepositoryProvider).installed.single.hasSettings, isTrue);
-    final saved = jsonDecode(File('${support.path}/extensions/cloudstream/installed.json').readAsStringSync()) as List;
-    expect((saved.single as Map)['hasSettings'], isTrue);
+    final installedFile = File('${support.path}/extensions/cloudstream/installed.json');
+    List<dynamic>? saved;
+    for (var attempt = 0; attempt < 1000; attempt++) {
+      if (await installedFile.exists()) {
+        try {
+          final decoded = jsonDecode(await installedFile.readAsString()) as List;
+          if ((decoded.single as Map)['hasSettings'] == true) {
+            saved = decoded;
+            break;
+          }
+        } on FormatException {
+          // An atomic replacement is in flight; read the completed file next time.
+        }
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 1));
+    }
+    expect((saved?.single as Map?)?['hasSettings'], isTrue);
   });
 
   test('learning settings loads only the plugins nobody has asked yet, one at a time', () async {

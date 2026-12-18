@@ -111,6 +111,101 @@ class VlcPlayerScreen extends ConsumerStatefulWidget {
   ConsumerState<VlcPlayerScreen> createState() => _VlcPlayerScreenState();
 }
 
+/// Tracks raw touch movement above the native VLC platform view. A
+/// GestureDetector can lose its arena to the embedded view; Listener receives
+/// pointer events without competing for that gesture. Persist once on release
+/// rather than writing settings on every frame.
+class _PortraitDraggableVideo extends ConsumerStatefulWidget {
+  const _PortraitDraggableVideo({
+    required this.position,
+    required this.child,
+  });
+
+  final double position;
+  final Widget child;
+
+  @override
+  ConsumerState<_PortraitDraggableVideo> createState() =>
+      _PortraitDraggableVideoState();
+}
+
+class _PortraitDraggableVideoState
+    extends ConsumerState<_PortraitDraggableVideo> {
+  late double _position = widget.position;
+  int? _activePointer;
+  double? _lastGlobalY;
+  bool _didMove = false;
+
+  @override
+  void didUpdateWidget(covariant _PortraitDraggableVideo oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (_activePointer == null && oldWidget.position != widget.position) {
+      _position = widget.position;
+    }
+  }
+
+  void _finishDrag() {
+    if (_activePointer == null) return;
+    _activePointer = null;
+    _lastGlobalY = null;
+    if (_didMove) {
+      _didMove = false;
+      unawaited(
+        ref
+            .read(playerSettingsProvider.notifier)
+            .setPortraitVideoPositionY(_position),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final height = constraints.maxHeight;
+        return ClipRect(
+          child: Listener(
+            behavior: HitTestBehavior.opaque,
+            onPointerDown: (event) {
+              if (_activePointer != null ||
+                  event.kind != PointerDeviceKind.touch) {
+                return;
+              }
+              _activePointer = event.pointer;
+              _lastGlobalY = event.position.dy;
+              _didMove = false;
+            },
+            onPointerMove: (event) {
+              if (event.pointer != _activePointer || height <= 0) return;
+              final previousY = _lastGlobalY;
+              _lastGlobalY = event.position.dy;
+              if (previousY == null) return;
+              final delta = event.position.dy - previousY;
+              if (delta == 0) return;
+              setState(() {
+                _position = (_position + delta / height)
+                    .clamp(-0.45, 0.45)
+                    .toDouble();
+              });
+              _didMove = true;
+            },
+            onPointerUp: (event) {
+              if (event.pointer == _activePointer) _finishDrag();
+            },
+            onPointerCancel: (event) {
+              if (event.pointer == _activePointer) _finishDrag();
+            },
+            child: Transform.translate(
+              offset: Offset(0, _position * height),
+              child: SizedBox.expand(child: widget.child),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
 enum _Stage { resolving, playing, failed }
 
 /// What an end-of-media advance did, which is what the ended card answers.
@@ -5441,30 +5536,9 @@ class _VlcPlayerScreenState extends ConsumerState<VlcPlayerScreen>
                     backgroundColor: playerBackdropColor,
                   );
                   if (!portraitIos) return player;
-                  return LayoutBuilder(
-                    builder: (context, constraints) {
-                      final height = constraints.maxHeight;
-                      return ClipRect(
-                        child: GestureDetector(
-                          behavior: HitTestBehavior.opaque,
-                          onVerticalDragUpdate: (details) {
-                            if (height <= 0) return;
-                            ref.read(playerSettingsProvider.notifier)
-                                .setPortraitVideoPositionY(
-                                  settings.portraitVideoPositionY +
-                                      details.delta.dy / height,
-                                );
-                          },
-                          child: Transform.translate(
-                            offset: Offset(
-                              0,
-                              settings.portraitVideoPositionY * height,
-                            ),
-                            child: SizedBox.expand(child: player),
-                          ),
-                        ),
-                      );
-                    },
+                  return _PortraitDraggableVideo(
+                    position: settings.portraitVideoPositionY,
+                    child: player,
                   );
                 },
               ),

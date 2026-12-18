@@ -3692,7 +3692,10 @@ class _VlcPlayerScreenState extends ConsumerState<VlcPlayerScreen>
       videoPosition: defaultTargetPlatform == TargetPlatform.iOS && !isTv
           ? VideoPositionBinding(
               settings: _playerSettings,
-              onChanged: (value) => unawaited(
+              onChanged: (value) => _read(
+                playerSettingsProvider.notifier,
+              ).previewPortraitVideoPositionY(value),
+              onChangeEnd: (value) => unawaited(
                 _read(playerSettingsProvider.notifier)
                     .setPortraitVideoPositionY(value),
               ),

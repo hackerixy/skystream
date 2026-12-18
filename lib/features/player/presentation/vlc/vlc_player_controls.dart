@@ -2415,6 +2415,7 @@ class _VlcPlayerControlsState extends ConsumerState<VlcPlayerControls> {
               ),
               if (!portraitIos)
                 const Expanded(child: SizedBox.expand()),
+              if (portraitIos) const SizedBox(height: 12),
               _fading(
                 _absorbGestures(
                   _holdWhileHovered(

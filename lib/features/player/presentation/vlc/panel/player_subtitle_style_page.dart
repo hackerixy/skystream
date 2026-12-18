@@ -142,9 +142,9 @@ class SubtitleStylePage extends StatelessWidget {
     final moreOpaque = math.min(100, (opacity ~/ 10 + 1) * 10);
     final lessOpaque = math.max(10, ((opacity - 1) ~/ 10) * 10);
 
-    final position = (settings.subtitleRaise.clamp(0.0, 1.0) * 100).round();
+    final position = (settings.subtitleRaise.clamp(0.0, 5.0) * 100).round();
     void setPosition(int value) => _write(
-      (notifier) => notifier.setSubtitleRaise(value.clamp(0, 100) / 100),
+      (notifier) => notifier.setSubtitleRaise(value.clamp(0, 500) / 100),
     );
 
     return <Widget>[
@@ -233,14 +233,14 @@ class SubtitleStylePage extends StatelessWidget {
         key: const ValueKey<String>('verticalPosition'),
         label: l10n.subtitlePosition,
         value: '$position%',
-        increasedValue: position < 100 ? '${position + 1}%' : null,
+        increasedValue: position < 500 ? '${position + 1}%' : null,
         decreasedValue: position > 0 ? '${position - 1}%' : null,
         resetTooltip: l10n.resetToDefault,
         onDecrease: (step) => setPosition(
-          (position - (step == PanelStep.fine ? 1 : 5)).clamp(0, 100),
+          (position - (step == PanelStep.fine ? 1 : 5)).clamp(0, 500),
         ),
         onIncrease: (step) => setPosition(
-          (position + (step == PanelStep.fine ? 1 : 5)).clamp(0, 100),
+          (position + (step == PanelStep.fine ? 1 : 5)).clamp(0, 500),
         ),
         onReset: position == 0 ? null : () => setPosition(0),
       ),

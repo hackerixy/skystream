@@ -408,6 +408,44 @@ void main() {
       );
     });
 
+    test('portrait video position previews and persists safely', () async {
+      await storage.setPlayerSetting('player_portrait_video_position_y', 0.1);
+      final ProviderContainer container = boot(storage);
+      final notifier = container.read(playerSettingsProvider.notifier);
+
+      expect(
+        container.read(playerSettingsProvider).requireValue.portraitVideoPositionY,
+        0.1,
+      );
+
+      notifier.previewPortraitVideoPositionY(-0.3);
+      expect(
+        container.read(playerSettingsProvider).requireValue.portraitVideoPositionY,
+        -0.3,
+      );
+      expect(
+        storage.getPlayerSetting<double>('player_portrait_video_position_y'),
+        0.1,
+        reason: 'live slider movement must not write every tick',
+      );
+
+      await notifier.setPortraitVideoPositionY(0.8);
+      expect(
+        container.read(playerSettingsProvider).requireValue.portraitVideoPositionY,
+        0.45,
+      );
+      expect(
+        storage.getPlayerSetting<double>('player_portrait_video_position_y'),
+        0.45,
+        reason: 'the saved value is clamped to the slider range',
+      );
+
+      final PlayerSettings restored = boot(storage)
+          .read(playerSettingsProvider)
+          .requireValue;
+      expect(restored.portraitVideoPositionY, 0.45);
+    });
+
     test('a setter after a failed load writes and does not throw', () async {
       final _FailsFirstRead broken = _FailsFirstRead();
       await broken.init();

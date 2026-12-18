@@ -26,6 +26,7 @@ on:
       - 'lib/features/player/domain/subtitle_style.dart'
       - 'lib/features/player/presentation/vlc/panel/player_subtitle_style_page.dart'
       - 'lib/features/settings/presentation/player_settings_provider.dart'
+      - 'lib/l10n/app_en.arb'
       - 'lib/core/cloudstream/cloudstream_repository.dart'
       - 'test/features/settings/player_settings_provider_test.dart'
       - 'pubspec.yaml'

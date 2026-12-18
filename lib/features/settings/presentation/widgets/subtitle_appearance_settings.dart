@@ -401,7 +401,7 @@ class SubtitlePreview extends StatelessWidget {
         8,
         8,
         8,
-        8 + settings.subtitleRaise.clamp(0.0, 0.5) * height,
+        8 + settings.subtitleRaise.clamp(0.0, 5.0) * height,
       ),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),

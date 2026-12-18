@@ -41,7 +41,7 @@ class PlayerVideoPositionTab extends StatelessWidget {
             const Icon(Icons.crop_free_rounded, size: 34),
             const SizedBox(height: 12),
             Text(
-              AppLocalizations.of(context)!.verticalPosition,
+              AppLocalizations.of(context)!.portraitVideoPosition,
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
             ),

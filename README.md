@@ -43,3 +43,9 @@ The original project and its contributors retain credit for their work. Existing
 ## License
 
 See [LICENSE](LICENSE).
+
+
+### iOS portrait player positioning
+- The native player control bar is placed below the title row with additional spacing for safer-area alignment.
+- The player Options panel includes a Video tab on iOS, with a vertical position slider and a restore-default control.
+- Video placement updates live and is saved across sessions. It is independent of subtitle placement; landscape playback is unchanged.

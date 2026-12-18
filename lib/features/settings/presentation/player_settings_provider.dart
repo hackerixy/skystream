@@ -84,9 +84,11 @@ enum SubtitleOutline { none, thin, normal, thick }
 /// name - see `subtitleFontFamily`.
 enum SubtitleFont { standard, serif, monospace }
 
-/// The vertical subtitle position as a share of the picture's height.
-/// 0 is the bottom, 0.5 the middle, and 1 the top.
-const List<double> kSubtitleRaises = <double>[0, 0.15, 0.3, 0.5, 0.7, 0.85, 1];
+/// The vertical subtitle position as a multiple of the picture's height.
+/// 0 is the bottom, 0.5 the middle, 1 the top, and 5 the 500% limit.
+const List<double> kSubtitleRaises = <double>[
+  0, 0.15, 0.3, 0.5, 0.7, 0.85, 1, 1.5, 2, 3, 4, 5,
+];
 
 /// The text opacities the player offers, opaque first. A quarter is the
 /// least: text nobody can see is not a style.
@@ -582,7 +584,7 @@ class PlayerSettingsNotifier extends _$PlayerSettingsNotifier {
       subtitleBackgroundColor: subBg,
       subtitleBackgroundOpacity: subBgOpacity,
       subtitleOutline: subOutline,
-      subtitleRaise: subRaise,
+      subtitleRaise: subRaise.clamp(0.0, 5.0).toDouble(),
       subtitlePositionX: subPositionX.clamp(-0.9, 0.9).toDouble(),
       subtitlePositionY: subPositionY.clamp(-0.9, 0.9).toDouble(),
       portraitVideoPositionY: portraitVideoPositionY.clamp(-0.45, 0.45).toDouble(),
@@ -829,10 +831,10 @@ class PlayerSettingsNotifier extends _$PlayerSettingsNotifier {
     _update((PlayerSettings c) => c.copyWith(subtitleOutline: outline));
   }
 
-  /// Stored as a normalized vertical position: 0 is bottom, 0.5 is middle,
-  /// and 1 is top. The existing key is retained for upgrade compatibility.
+  /// Stored as a picture-height multiple: 0 is bottom, 0.5 is middle,
+  /// 1 is top and 5 is the extended 500% limit. The key is retained.
   Future<void> setSubtitleRaise(double raise) async {
-    final value = raise.clamp(0.0, 1.0).toDouble();
+    final value = raise.clamp(0.0, 5.0).toDouble();
     await _repository.setPlayerSetting('player_sub_raise', value);
     _update((PlayerSettings c) => c.copyWith(subtitleRaise: value));
   }

@@ -22,6 +22,13 @@ This README documents only the iOS-specific additions maintained in this fork.
 ### External subtitles
 - Apply the saved subtitle placement to external or side-loaded subtitle tracks.
 
+### Portrait video layout and controls
+- Move the native player control bar to the top in portrait orientation.
+- Drag the video picture vertically in portrait mode to position it independently of the subtitle layer.
+- Save the selected video position automatically between playback sessions.
+- Reset the portrait video position from Player Settings.
+- Keep the layout changes limited to portrait iOS playback; landscape playback is unchanged.
+
 ## iOS build
 
 The repository includes a GitHub Actions workflow that builds an **unsigned iOS IPA**. The IPA is not App Store-signed and must be signed before normal installation.

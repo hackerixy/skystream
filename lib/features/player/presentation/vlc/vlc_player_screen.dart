@@ -5424,13 +5424,49 @@ class _VlcPlayerScreenState extends ConsumerState<VlcPlayerScreen>
               offstage:
                   PlayerDiagnostics.suppressVideoSurface ||
                   _stage != _Stage.playing,
-              child: VlcPlayer(
-                key: ValueKey<int>(_playerMount),
-                controller: _controller,
-                fit: _fit,
-                darwinRenderer: playerDarwinRenderer,
-                androidRenderer: playerAndroidRenderer,
-                backgroundColor: playerBackdropColor,
+              child: Consumer(
+                builder: (context, ref, _) {
+                  final settings =
+                      ref.watch(playerSettingsProvider).asData?.value ??
+                      const PlayerSettings();
+                  final portraitIos = !isTv &&
+                      defaultTargetPlatform == TargetPlatform.iOS &&
+                      MediaQuery.orientationOf(context) == Orientation.portrait;
+                  final player = VlcPlayer(
+                    key: ValueKey<int>(_playerMount),
+                    controller: _controller,
+                    fit: _fit,
+                    darwinRenderer: playerDarwinRenderer,
+                    androidRenderer: playerAndroidRenderer,
+                    backgroundColor: playerBackdropColor,
+                  );
+                  if (!portraitIos) return player;
+                  return LayoutBuilder(
+                    builder: (context, constraints) {
+                      final height = constraints.maxHeight;
+                      return ClipRect(
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onVerticalDragUpdate: (details) {
+                            if (height <= 0) return;
+                            ref.read(playerSettingsProvider.notifier)
+                                .setPortraitVideoPositionY(
+                                  settings.portraitVideoPositionY +
+                                      details.delta.dy / height,
+                                );
+                          },
+                          child: Transform.translate(
+                            offset: Offset(
+                              0,
+                              settings.portraitVideoPositionY * height,
+                            ),
+                            child: SizedBox.expand(child: player),
+                          ),
+                        ),
+                      );
+                    },
+                  );
+                },
               ),
             ),
             // Subtitle files, drawn over the picture rather than into it, so

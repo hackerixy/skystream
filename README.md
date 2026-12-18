@@ -9,6 +9,7 @@ This README documents only the iOS-specific additions maintained in this fork.
 ### Subtitle positioning and sizing
 - Customize subtitle placement from the iOS player subtitle settings.
 - Adjust subtitle position and size with an interactive on-screen preview.
+- Extend vertical subtitle positioning from 0% to 500%, with saved adjustments for embedded and sidecar subtitles.
 - Keep the chosen subtitle layout between playback sessions.
 - Restore subtitle layout and appearance settings to their defaults.
 

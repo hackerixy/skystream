@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 
-import '../../../../../settings/presentation/player_settings_provider.dart';
+import '../../../../settings/presentation/player_settings_provider.dart';
 
 /// The live settings binding passed into the player panel, which is a route
 /// and deliberately does not read providers itself.

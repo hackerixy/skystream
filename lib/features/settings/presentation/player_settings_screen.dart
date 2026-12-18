@@ -48,6 +48,8 @@ class PlayerSettingsScreen extends ConsumerWidget {
         (platform == TargetPlatform.android ||
             platform == TargetPlatform.iOS) &&
         profile?.isTv != true;
+    final showPortraitVideoPosition =
+        platform == TargetPlatform.iOS && profile?.isTv != true;
 
     final content = Center(
       child: ConstrainedBox(
@@ -295,6 +297,23 @@ class PlayerSettingsScreen extends ConsumerWidget {
                   ),
                 ],
               ),
+              if (showPortraitVideoPosition)
+                SettingsGroup(
+                  title: 'Portrait video position',
+                  children: [
+                    SettingsTile(
+                      icon: Icons.vertical_align_center_rounded,
+                      title: 'Reset video position',
+                      subtitle: playerSettings.portraitVideoPositionY == 0
+                          ? 'Video is at its default position'
+                          : 'Restore the video to the centre',
+                      isLast: true,
+                      onTap: () => ref
+                          .read(playerSettingsProvider.notifier)
+                          .setPortraitVideoPositionY(0),
+                    ),
+                  ],
+                ),
               SubtitleAppearanceGroup(settings: playerSettings),
             ],
           ),

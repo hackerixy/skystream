@@ -33,6 +33,11 @@ on:
 permissions:
   contents: read
 
+# Keep only the newest iOS build for this branch; stale commits waste macOS runners.
+concurrency:
+  group: ios-unsigned-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   FLUTTER_VERSION: 3.47.7
 

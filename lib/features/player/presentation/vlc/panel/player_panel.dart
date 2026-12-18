@@ -835,7 +835,7 @@ class _PlayerPanelState extends State<PlayerPanel> {
     PlayerPanelTab.quality => l10n.playerQuality,
     PlayerPanelTab.audio => l10n.audio,
     PlayerPanelTab.subtitles => l10n.subtitles,
-    PlayerPanelTab.videoPosition => l10n.player,
+    PlayerPanelTab.videoPosition => l10n.verticalPosition,
     PlayerPanelTab.episodes => l10n.episodes,
     PlayerPanelTab.files => l10n.playerFiles,
   };

@@ -696,7 +696,12 @@ void main() {
     container.read(cloudStreamRepositoryProvider);
     final plugin = await installOne(container);
     host.announce(plugin.filePath, {'providers': host.providers, 'hasSettings': true});
-    await Future<void>.delayed(const Duration(milliseconds: 10));
+    // The load listener persists the answer asynchronously; wait for the state rather than
+    // assuming the CI runner will finish the filesystem write within an arbitrary 10 ms.
+    for (var attempt = 0; attempt < 1000; attempt++) {
+      if (container.read(cloudStreamRepositoryProvider).installed.single.hasSettings == true) break;
+      await Future<void>.delayed(const Duration(milliseconds: 1));
+    }
     expect(container.read(cloudStreamRepositoryProvider).installed.single.hasSettings, isTrue);
     final saved = jsonDecode(File('${support.path}/extensions/cloudstream/installed.json').readAsStringSync()) as List;
     expect((saved.single as Map)['hasSettings'], isTrue);

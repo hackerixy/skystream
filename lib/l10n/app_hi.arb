@@ -551,7 +551,7 @@
   "playerSourceUnplayable": "चल नहीं सका",
   "playerSourceCannotSeek": "सीक नहीं हो सकता",
   "playerSourceNotVideo": "वीडियो नहीं",
-"addonSourcesSearchTooltip": "Search links",
+  "addonSourcesSearchTooltip": "Search links",
   "addonSourcesCloseSearchTooltip": "Close search",
   "addonSourcesSearchHint": "Add-on, provider, quality…",
   "addonSourcesNoMatchFilter": "No links match. Clear search or try \"All\".",
@@ -659,5 +659,7 @@
   "devQoeLog": "QoE लॉग",
   "devQoeLogSubtitle": "प्लेबैक के समय ऐप लॉग में लिखता है",
   "playerGoLive": "लाइव पर जाएँ",
-  "playerBehindLive": "लाइव से {time} पीछे"
+  "playerBehindLive": "लाइव से {time} पीछे",
+  "video": "वीडियो",
+  "portraitVideoPosition": "वीडियो की स्थिति"
 }

@@ -9,6 +9,7 @@ on:
       - '.github/workflows/ci.yml'
       - 'lib/features/player/presentation/vlc/side_car_subtitle_view.dart'
       - 'lib/features/player/presentation/vlc/panel/player_video_position_tab.dart'
+      - 'lib/features/player/presentation/vlc/panel/player_panel.dart'
       - 'lib/features/player/presentation/vlc/vlc_player_screen.dart'
       - 'lib/features/player/presentation/vlc/vlc_player_controls.dart'
       - 'lib/features/settings/presentation/player_settings_screen.dart'

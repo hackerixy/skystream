@@ -144,7 +144,9 @@ void main() {
           files: _packFiles(2),
           qualityLadder: const <int>[1080, 720],
         ).tabs,
-        PlayerPanelTab.values.toSet(),
+        PlayerPanelTab.values
+            .where((tab) => tab != PlayerPanelTab.videoPosition)
+            .toSet(),
       );
     });
   });

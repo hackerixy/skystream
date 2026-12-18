@@ -456,7 +456,8 @@ void main() {
       );
       final semantics = tester.ensureSemantics();
       final position = tester.getSemantics(row(l10n.subtitlePosition));
-      expect(position.increasedValue, isNull);
+      // SemanticsBuilder normalizes an unavailable next value to an empty string.
+      expect(position.increasedValue, isEmpty);
       semantics.dispose();
     });
 

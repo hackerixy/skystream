@@ -438,6 +438,28 @@ void main() {
       expect(row('1%'), findsOneWidget);
     });
 
+    testWidgets('subtitle position can move beyond 100 and stops at 500', (
+      tester,
+    ) async {
+      await pumpPage(
+        tester,
+        start: const PlayerSettings(subtitleRaise: 1.0),
+      );
+      await focusRow(tester, l10n.subtitlePosition);
+      await press(tester, LogicalKeyboardKey.arrowRight);
+      expect(store.stored['player_sub_raise'], 1.01);
+      expect(row('101%'), findsOneWidget);
+
+      await pumpPage(
+        tester,
+        start: const PlayerSettings(subtitleRaise: 5.0),
+      );
+      final semantics = tester.ensureSemantics();
+      final position = tester.getSemantics(row(l10n.subtitlePosition));
+      expect(position.increasedValue, isNull);
+      semantics.dispose();
+    });
+
     testWidgets('the box off takes its opacity away, and a colour puts it '
         'back at half', (tester) async {
       await pumpPage(

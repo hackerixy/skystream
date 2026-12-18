@@ -850,6 +850,14 @@ class PlayerSettingsNotifier extends _$PlayerSettingsNotifier {
     _update((PlayerSettings c) => c.copyWith(subtitlePositionY: value));
   }
 
+  /// Updates the live preview while a slider is moving without writing
+  /// every pointer tick to persistent storage.
+  void previewPortraitVideoPositionY(double position) {
+    final value = position.clamp(-0.45, 0.45).toDouble();
+    _update((PlayerSettings c) => c.copyWith(portraitVideoPositionY: value));
+  }
+
+  /// Persists the final slider value after the viewer releases it.
   Future<void> setPortraitVideoPositionY(double position) async {
     final value = position.clamp(-0.45, 0.45).toDouble();
     await _repository.setPlayerSetting('player_portrait_video_position_y', value);

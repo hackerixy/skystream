@@ -64,6 +64,7 @@ import '../../../../../shared/focus/app_focus.dart';
 export 'player_panel_data.dart'
     show EpisodeProgress, EpisodeProgressLookup, PanelData;
 export 'player_subtitle_style_page.dart' show SubtitleStyleBinding;
+export 'player_video_position_tab.dart' show VideoPositionBinding;
 
 /// The panel's tabs, in the order they are shown.
 enum PlayerPanelTab { sources, quality, audio, subtitles, videoPosition, episodes, files }

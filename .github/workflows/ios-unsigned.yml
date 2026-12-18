@@ -23,6 +23,7 @@ on:
       - 'test/core/cloudstream/cloudstream_repository_test.dart'
       - 'test/core/logger/app_logger_test.dart'
       - 'packages/vlc_player/android/src/main/kotlin/com/lingjhf/vlc_player/VlcSubtitleMargin.kt'
+      - 'packages/vlc_player/ios/vlc_player/Sources/vlc_player/VlcPlayerPlugin.swift'
       - 'lib/features/player/domain/subtitle_style.dart'
       - 'lib/features/player/presentation/vlc/panel/player_subtitle_style_page.dart'
       - 'lib/features/settings/presentation/player_settings_provider.dart'
